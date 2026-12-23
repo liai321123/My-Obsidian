@@ -1,0 +1,1 @@
+int存放在栈，Integer存放在堆；int不可存null，Integer行；int是局部变量，Integer是对象；int不可存ArrayList，Integer行；
