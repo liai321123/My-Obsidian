@@ -19,7 +19,8 @@
 
 开发环境与工具链的实操记录，遇到问题先来这里查：
 
-- **Docker**：[[部署Docker+RAGFlow+Ollama]]、[[docker下载错误]]、《如何使用docker部署一个web应用》PDF
+- **Docker**：[[部署Docker+RAGFlow+Ollama]]（2026-12-23 起为历史部署记录，本机 Docker 环境已删除）、[[docker下载错误]]、《如何使用docker部署一个web应用》PDF
+- **网络与同步**：[[工程问题/DNS与隧道排错 (AI)|DNS 与隧道排错]]、[[工程问题/Git与Obsidian同步排错 (AI)|Git 与 Obsidian 同步排错]]、[[工程问题/RAG与Obsidian知识库区别 (AI)|RAG 与 Obsidian 知识库区别]]
 - **系统与命令**：[[linux安装]]、[[常用CMD命令]]
 
 ## 使用约定

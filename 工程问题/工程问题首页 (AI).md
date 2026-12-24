@@ -6,9 +6,14 @@
 ## 体系结构
 
 ### Docker 与容器部署
-- [[部署Docker+RAGFlow+Ollama]]：Docker Desktop + WSL、RAGFlow 本地知识库、Ollama 本地模型
+- [[部署Docker+RAGFlow+Ollama]]：Docker Desktop + WSL、RAGFlow 本地知识库、Ollama 本地模型。**注意（2026-12-23）：Docker 数据约 34 GB 已永久删除、WSL Ubuntu 已移入回收站，此篇现为历史部署记录，本机环境已不存在，恢复需重新部署。**
 - [[docker下载错误]]：镜像拉取失败的排查
 - 《如何使用docker部署一个web应用》PDF：Web 应用容器化部署全流程
+- [[工程问题/RAG与Obsidian知识库区别 (AI)|RAG 与 Obsidian 知识库区别]]：Obsidian 给人看、RAG 给模型检索，两者配合而非替代
+
+### 网络与同步排错
+- [[工程问题/DNS与隧道排错 (AI)|DNS 与隧道排错]]：EasyConnect 后学校域名打不开的定位过程，nslookup 对比 DNS、隧道封装原理
+- [[工程问题/Git与Obsidian同步排错 (AI)|Git 与 Obsidian 同步排错]]：克隆时本地代理端口无监听、插件 Stage 与 Commit-and-sync 的区别
 
 ### 系统与命令
 - [[linux安装]]：Linux 环境搭建
