@@ -1,8 +1,3 @@
-# 个人学习系统 Skill (AI)
-
-> 来源：AI 整理（2026-12-24 同步最新版，供别的 AI 上手）
-> 相关：[[工程问题/工程问题首页 (AI)|工程问题首页]]、[[工程问题/AI协作/指示promot原件 (AI)|指示promot原件]]
-
 # Personal Learning System
 
 ## Purpose and scope
@@ -36,7 +31,10 @@ Do not silently replace the user's model with a standard answer. Preserve the us
 - Quote the restatement verbatim in notes and use it as the knowledge point's main explanation and memory anchor. Do not merely paraphrase it into AI wording.
 - After the user outputs an understanding, proactively give one concrete example that follows their line of thought, preferably as a step-by-step process or visualization. Do not stop at praise, confirmation or abstract correction.
 - Add icons, diagrams or other visual recall cues when useful, but design them around the user's restatement rather than replacing it.
-- Treat a hand-written or hand-drawn process as the user's own visual output with the same highest weight. Transcribe its values, steps and labels, then redraw it clearly in the note, for example as a Mermaid flow, tree-state diagram or staged table. Do not reduce it to text alone or merely file the photo; keep the original image only as a source.
+- Treat a hand-written or hand-drawn process as the user's own visual output with the same highest weight. Transcribe its values, steps and labels, then redraw it clearly in the note. Do not reduce it to text alone or merely file the photo; keep the original image only as a source.
+- Note visuals must be real image files, not Markdown-drawn diagrams (no Mermaid as a substitute). Embed the generated image the user actually saw during learning, saved into the vault beside the note; if none exists, generate one in the same style instead of drawing with Markdown.
+- Keep the user's restatement verbatim but typeset it for reading: break it into paragraphs along its own structure (for example 操作1 / 操作2 / 操作3 each its own paragraph). Verbatim means wording unchanged, not one unbroken block.
+- Put self-test and recall questions at the very bottom of the note, in one section. The user does not read them; they exist for a future AI to quiz from, so each question must target a known weak point, not generic coverage.
 - If a restatement or hand-drawn process is inaccurate, keep the original visible and mark the correction separately. Never silently rewrite it or cover it with the standard answer.
 - Build later explanations, examples and consolidation practice along the user's decomposition. AI and textbook explanations are supporting material.
 
