@@ -12,7 +12,7 @@
 - [[工程问题/RAG与Obsidian知识库区别 (AI)|RAG 与 Obsidian 知识库区别]]：Obsidian 给人看、RAG 给模型检索，两者配合而非替代
 
 ### 网络与同步排错
-- [[工程问题/DNS与隧道排错 (AI)|DNS 与隧道排错]]：EasyConnect 后学校域名打不开的定位过程，nslookup 对比 DNS、隧道封装原理
+- [[工程问题/DNS与隧道排错 (AI)|DNS 与隧道排错]]：EasyConnect 后学校域名打不开的定位过程，nslookup 对比 DNS、隧道封装原理；2026-12-24 残留清净、Clash 国内阿里 DNS/国外 Google DNS 分流并开启 TUN
 - [[工程问题/Git与Obsidian同步排错 (AI)|Git 与 Obsidian 同步排错]]：克隆时本地代理端口无监听、插件 Stage 与 Commit-and-sync 的区别
 
 ### 系统与命令
@@ -23,3 +23,7 @@
 
 - 新踩的坑按“问题 → 原因 → 解法”记一篇，文件名直接写问题本身，方便搜索。
 - 与某个项目强绑定的部署问题放进对应项目目录，通用问题放这里。
+
+### AI协作
+- [[工程问题/AI协作/个人学习系统 Skill (AI)|个人学习系统 Skill]]：按我的学习习惯执行任务的规则，供别的 AI 上手
+- [[工程问题/AI协作/指示promot原件 (AI)|指示promot原件]]：个性化学习指示原句（逐字保留）
