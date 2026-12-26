@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>平衡二叉树插入动画</title></head><body>
+<div style="box-sizing:border-box;font-family:system-ui,sans-serif;color:var(--hatch-widget-text,#172033);background:var(--hatch-widget-bg,#fff);padding:14px;max-width:780px;margin:auto">
+<div style="font-size:20px;font-weight:750">建一棵平衡二叉树</div>
+<div style="color:var(--hatch-widget-muted,#667085);font-size:14px;margin:4px 0 12px">依次插入 48、70、65、33、24、56、12、92。红圈＝最小不平衡子树的根；结点下方小字＝平衡因子（左高−右高）。</div>
+<div id="note" style="min-height:48px;padding:10px 12px;border:1px solid var(--hatch-widget-border,#d7deea);border-radius:12px;background:var(--hatch-widget-surface,#f7f9fc);font-size:16px;line-height:1.5"></div>
+<svg id="tree" viewBox="0 0 720 390" style="width:100%;height:auto;display:block"></svg>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+<button id="prev" style="padding:8px 14px;border-radius:999px;border:1px solid var(--hatch-widget-border,#d7deea);background:var(--hatch-widget-surface,#fff);color:var(--hatch-widget-text,#172033)">上一步</button>
+<button id="play" style="padding:8px 14px;border-radius:999px;border:1px solid var(--hatch-widget-border,#d7deea);background:var(--hatch-widget-surface,#fff);color:var(--hatch-widget-text,#172033)">播放</button>
+<button id="next" style="padding:8px 14px;border-radius:999px;border:0;background:var(--hatch-widget-accent,#2456a6);color:var(--hatch-widget-on-accent,#fff)">下一步</button>
+<button id="reset" style="padding:8px 14px;border-radius:999px;border:1px solid var(--hatch-widget-border,#d7deea);background:var(--hatch-widget-surface,#fff);color:var(--hatch-widget-text,#172033)">重置</button></div>
+<div id="count" style="text-align:center;color:var(--hatch-widget-muted,#667085);font-size:13px;margin-top:8px"></div></div>
+<script>
+const N=(v,l=null,r=null)=>({v,l,r});
+const steps=[
+{t:N(48),new:48,root:null,note:'插入 48，作为根结点。'},
+{t:N(48,null,N(70)),new:70,root:null,note:'插入 70：大于 48，走右边。高度差为 1，不调整。'},
+{t:N(48,null,N(70,N(65))),new:65,root:48,note:'插入 65：48→70→65。48 的平衡因子为 −2，最小不平衡子树的根是 48；路径先右后左，RL 型。'},
+{t:N(48,null,N(65,null,N(70))),new:65,root:48,note:'RL 第一步：先对 70 右旋，65 上升到 70 的位置，70 成为 65 的右孩子。'},
+{t:N(65,N(48),N(70)),new:null,root:null,note:'RL 第二步：再对 48 左旋。65 成为根，48、70 分居左右，恢复平衡。'},
+{t:N(65,N(48,N(33)),N(70)),new:33,root:null,note:'插入 33：65→48→33，走左边。所有高度差都不超过 1，不调整。'},
+{t:N(65,N(48,N(33,N(24))),N(70)),new:24,root:48,note:'插入 24 后，48 的平衡因子为 +2，最小不平衡子树的根是 48；路径连续向左，LL 型。'},
+{t:N(65,N(33,N(24),N(48)),N(70)),new:null,root:null,note:'LL 型：对 48 右旋。33 上升，48 降为 33 的右孩子，恢复平衡。'},
+{t:N(65,N(33,N(24),N(48,null,N(56))),N(70)),new:56,root:65,note:'插入 56 后，65 的平衡因子为 +2，最小不平衡子树的根是 65；56 在左孩子的右子树，LR 型。'},
+{t:N(65,N(48,N(33,N(24)),N(56)),N(70)),new:56,root:65,note:'LR 第一步：先对 33 左旋，48 上升；33 降为 48 的左孩子，56 仍在 48 右边。'},
+{t:N(48,N(33,N(24)),N(65,N(56),N(70))),new:null,root:null,note:'LR 第二步：再对 65 右旋。48 成为根；56 转移为 65 的左孩子，恢复平衡。'},
+{t:N(48,N(33,N(24,N(12))),N(65,N(56),N(70))),new:12,root:33,note:'插入 12 后，33 的平衡因子为 +2，最小不平衡子树的根是 33；路径连续向左，LL 型。'},
+{t:N(48,N(24,N(12),N(33)),N(65,N(56),N(70))),new:null,root:null,note:'LL 型：对 33 右旋。24 上升，12、33 分居左右，恢复平衡。'},
+{t:N(48,N(24,N(12),N(33)),N(65,N(56),N(70,null,N(92)))),new:92,root:null,note:'插入 92：48→65→70→92。所有结点平衡因子都在 −1、0、1 内，不调整。最终 AVL 树建成。'}];
+let idx=0,timer=null;
+function height(n){return n?1+Math.max(height(n.l),height(n.r)):0}
+function layout(n,depth,state,out,edges,parent){if(!n)return;layout(n.l,depth+1,state,out,edges,n);const x=55+state.i*87;state.i++;const y=48+depth*82;out[n.v]={x,y,bf:height(n.l)-height(n.r)};if(parent)edges.push([parent.v,n.v]);layout(n.r,depth+1,state,out,edges,n)}
+function render(){const s=steps[idx];document.getElementById('note').textContent=s.note;const pos={},edges=[];layout(s.t,0,{i:0},pos,edges,null);
+let svg=edges.map(([u,v])=>`<line x1="${pos[u].x}" y1="${pos[u].y}" x2="${pos[v].x}" y2="${pos[v].y}" stroke="var(--hatch-widget-border,#b8c4d8)" stroke-width="3"/>`).join('');
+svg+=Object.entries(pos).map(([v,p])=>{v=+v;const isRoot=v===s.root,isNew=v===s.new;return `${isRoot?`<circle cx="${p.x}" cy="${p.y}" r="36" fill="none" stroke="#d92d20" stroke-width="4" stroke-dasharray="7 5"/><text x="${p.x}" y="${p.y-45}" text-anchor="middle" font-size="14" font-weight="700" fill="#d92d20">最小不平衡子树的根</text>`:''}<circle cx="${p.x}" cy="${p.y}" r="27" fill="${isNew?'var(--hatch-widget-surface-muted,#dbeafe)':'var(--hatch-widget-surface,#fff)'}" stroke="${isNew?'var(--hatch-widget-accent,#2456a6)':'var(--hatch-widget-border,#98a6bb)'}" stroke-width="${isNew?4:2}"/><text x="${p.x}" y="${p.y+7}" text-anchor="middle" font-size="19" font-weight="750" fill="var(--hatch-widget-text,#172033)">${v}</text><text x="${p.x}" y="${p.y+45}" text-anchor="middle" font-size="13" fill="${Math.abs(p.bf)>1?'#d92d20':'var(--hatch-widget-muted,#667085)'}" font-weight="${Math.abs(p.bf)>1?'700':'400'}">BF ${p.bf>0?'+':''}${p.bf}</text>`}).join('');
+document.getElementById('tree').innerHTML=svg;document.getElementById('count').textContent=`第 ${idx+1} / ${steps.length} 步`;
+document.getElementById('prev').disabled=idx===0;document.getElementById('next').disabled=idx===steps.length-1}
+function stop(){if(timer){clearInterval(timer);timer=null;document.getElementById('play').textContent='播放'}}
+document.getElementById('prev').onclick=()=>{stop();idx=Math.max(0,idx-1);render()};
+document.getElementById('next').onclick=()=>{stop();idx=Math.min(steps.length-1,idx+1);render()};
+document.getElementById('reset').onclick=()=>{stop();idx=0;render()};
+document.getElementById('play').onclick=()=>{if(timer){stop();return}if(idx===steps.length-1)idx=0;document.getElementById('play').textContent='暂停';timer=setInterval(()=>{if(idx>=steps.length-1){stop();return}idx++;render()},1500);render()};
+render();
+</script>
+</body></html>
