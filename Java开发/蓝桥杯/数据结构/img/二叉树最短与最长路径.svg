@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620">
+<rect width="1100" height="620" fill="#ffffff"/>
+<text x="42" y="54" font-family="sans-serif" font-size="30" font-weight="700" fill="#17202a">为什么要看最短和最长路径：它们暴露树的形状</text>
+<g font-family="sans-serif">
+<text x="70" y="120" font-size="23" font-weight="700">不平衡：最短 1，最长 4</text>
+<g stroke="#64748b" stroke-width="3"><line x1="220" y1="170" x2="120" y2="240"/><line x1="220" y1="170" x2="330" y2="240"/><line x1="330" y1="240" x2="410" y2="315"/><line x1="410" y1="315" x2="475" y2="390"/></g>
+<g fill="#eef4ff" stroke="#2563eb" stroke-width="3"><circle cx="220" cy="165" r="34"/><circle cx="115" cy="245" r="34"/><circle cx="335" cy="245" r="34"/><circle cx="415" cy="320" r="34"/><circle cx="480" cy="395" r="34"/></g>
+<g font-size="21" font-weight="700" text-anchor="middle" fill="#17202a"><text x="220" y="173">根</text><text x="115" y="253">叶</text><text x="335" y="253">A</text><text x="415" y="328">B</text><text x="480" y="403">叶</text></g>
+<text x="70" y="480" font-size="20" fill="#dc2626">差距大：有些查找很快，有些要走很深</text>
+<text x="650" y="120" font-size="23" font-weight="700">平衡：最短 2，最长 2</text>
+<g stroke="#64748b" stroke-width="3"><line x1="825" y1="170" x2="720" y2="240"/><line x1="825" y1="170" x2="930" y2="240"/><line x1="720" y1="240" x2="655" y2="315"/><line x1="720" y1="240" x2="785" y2="315"/><line x1="930" y1="240" x2="865" y2="315"/><line x1="930" y1="240" x2="995" y2="315"/></g>
+<g fill="#eaf6ee" stroke="#2e9e5b" stroke-width="3"><circle cx="825" cy="165" r="34"/><circle cx="720" cy="245" r="34"/><circle cx="930" cy="245" r="34"/><circle cx="650" cy="320" r="30"/><circle cx="790" cy="320" r="30"/><circle cx="860" cy="320" r="30"/><circle cx="1000" cy="320" r="30"/></g>
+<g font-size="20" font-weight="700" text-anchor="middle" fill="#17202a"><text x="825" y="173">根</text><text x="720" y="253">A</text><text x="930" y="253">B</text><text x="650" y="328">叶</text><text x="790" y="328">叶</text><text x="860" y="328">叶</text><text x="1000" y="328">叶</text></g>
+<text x="650" y="480" font-size="20" fill="#15803d">差距小：每次查找的代价都稳定</text>
+</g>
+<rect x="42" y="525" width="1016" height="58" rx="14" fill="#eef4ff" stroke="#2563eb" stroke-width="2"/>
+<text x="66" y="562" font-family="sans-serif" font-size="21" font-weight="700" fill="#17202a">最长路径决定最坏代价；最短与最长的差距反映平衡程度。</text>
+</svg>

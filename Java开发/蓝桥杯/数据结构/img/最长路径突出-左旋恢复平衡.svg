@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560">
+<rect width="1100" height="560" fill="#ffffff"/>
+<text x="42" y="54" font-family="sans-serif" font-size="30" font-weight="700" fill="#17202a">路径差距突出 → 左旋恢复平衡</text>
+<g font-family="sans-serif">
+<text x="80" y="125" font-size="22" font-weight="700">插入 10、20、30：退化成链</text>
+<g stroke="#dc2626" stroke-width="4"><line x1="170" y1="180" x2="285" y2="270"/><line x1="285" y1="270" x2="400" y2="360"/></g>
+<g fill="#fff1f2" stroke="#dc2626" stroke-width="3"><circle cx="160" cy="175" r="38"/><circle cx="295" cy="280" r="38"/><circle cx="410" cy="370" r="38"/></g>
+<g font-size="23" font-weight="700" text-anchor="middle"><text x="160" y="184">10</text><text x="295" y="289">20</text><text x="410" y="379">30</text></g>
+<text x="80" y="465" font-size="20" fill="#dc2626">查找 30 要走最长路径，比较 3 次</text>
+<text x="545" y="300" font-size="34" font-weight="700" fill="#2563eb">左旋 →</text>
+<text x="700" y="125" font-size="22" font-weight="700">20 上升为根</text>
+<g stroke="#2e9e5b" stroke-width="4"><line x1="850" y1="205" x2="735" y2="315"/><line x1="850" y1="205" x2="965" y2="315"/></g>
+<g fill="#eaf6ee" stroke="#2e9e5b" stroke-width="3"><circle cx="850" cy="195" r="40"/><circle cx="725" cy="330" r="40"/><circle cx="975" cy="330" r="40"/></g>
+<g font-size="23" font-weight="700" text-anchor="middle"><text x="850" y="204">20</text><text x="725" y="339">10</text><text x="975" y="339">30</text></g>
+<text x="700" y="465" font-size="20" fill="#15803d">最长路径缩短，中序仍为 10、20、30</text>
+</g></svg>

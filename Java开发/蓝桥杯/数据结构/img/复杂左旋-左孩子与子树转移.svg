@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620">
+<rect width="1100" height="620" fill="#ffffff"/>
+<text x="42" y="54" font-family="sans-serif" font-size="30" font-weight="700" fill="#17202a">复杂左旋：原左孩子不动，中间子树转移</text>
+<g font-family="sans-serif" font-size="21">
+<text x="70" y="125" font-weight="700">旋转前</text>
+<g stroke="#64748b" stroke-width="4"><line x1="260" y1="180" x2="155" y2="270"/><line x1="260" y1="180" x2="385" y2="270"/><line x1="385" y1="270" x2="305" y2="365"/><line x1="385" y1="270" x2="475" y2="365"/><line x1="475" y1="365" x2="535" y2="455"/></g>
+<g fill="#eef4ff" stroke="#2563eb" stroke-width="4"><circle cx="260" cy="175" r="38"/><circle cx="150" cy="280" r="38"/><circle cx="390" cy="280" r="38"/><circle cx="300" cy="375" r="38"/><circle cx="480" cy="375" r="38"/><circle cx="540" cy="465" r="38"/></g>
+<g text-anchor="middle" font-weight="700"><text x="260" y="184">30</text><text x="150" y="289">20</text><text x="390" y="289">50</text><text x="300" y="384">40</text><text x="480" y="384">60</text><text x="540" y="474">70</text></g>
+<text x="600" y="320" font-size="30" font-weight="700" fill="#2563eb">左旋 →</text>
+<text x="700" y="125" font-weight="700">旋转后</text>
+<g stroke="#64748b" stroke-width="4"><line x1="875" y1="180" x2="750" y2="270"/><line x1="875" y1="180" x2="995" y2="270"/><line x1="750" y1="270" x2="665" y2="365"/><line x1="750" y1="270" x2="835" y2="365"/><line x1="995" y1="270" x2="1040" y2="365"/></g>
+<g fill="#eaf6ee" stroke="#2e9e5b" stroke-width="4"><circle cx="875" cy="175" r="38"/><circle cx="750" cy="280" r="38"/><circle cx="995" cy="280" r="38"/><circle cx="660" cy="375" r="38"/><circle cx="840" cy="375" r="38"/><circle cx="1045" cy="375" r="34"/></g>
+<g text-anchor="middle" font-weight="700"><text x="875" y="184">50</text><text x="750" y="289">30</text><text x="995" y="289">60</text><text x="660" y="384">20</text><text x="840" y="384">40</text><text x="1045" y="384">70</text></g>
+<text x="70" y="565">20 仍是 30 的左孩子；40 从 50 的左孩子转移为 30 的右孩子。</text>
+</g></svg>

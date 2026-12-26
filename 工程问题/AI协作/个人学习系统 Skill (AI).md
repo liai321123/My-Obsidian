@@ -32,7 +32,8 @@ Do not silently replace the user's model with a standard answer. Preserve the us
 - After the user outputs an understanding, proactively give one concrete example that follows their line of thought, preferably as a step-by-step process or visualization. Do not stop at praise, confirmation or abstract correction.
 - Add icons, diagrams or other visual recall cues when useful, but design them around the user's restatement rather than replacing it.
 - Treat a hand-written or hand-drawn process as the user's own visual output with the same highest weight. Transcribe its values, steps and labels, then redraw it clearly in the note. Do not reduce it to text alone or merely file the photo; keep the original image only as a source.
-- Note visuals must be real image files, not Markdown-drawn diagrams (no Mermaid as a substitute). Embed the generated image the user actually saw during learning, saved into the vault beside the note; if none exists, generate one in the same style instead of drawing with Markdown.
+- Preserve the user's handwritten thinking aids (underlines, grouping lines, arrows and similar marks) when redrawing; identify what each mark groups or connects instead of dropping it as decoration.
+- Note visuals must be real image files, not Markdown-drawn diagrams (no Mermaid as a substitute). Embed the generated image the user actually saw during learning, saved into the vault beside the note; if none exists, generate one in the same style instead of drawing with Markdown. The GitHub connector snapshot push accepts UTF-8 text only, so save note images as SVG image files (they render as pictures in Obsidian); PNG/JPG cannot be pushed through it.
 - Keep the user's restatement verbatim but typeset it for reading: break it into paragraphs along its own structure (for example 操作1 / 操作2 / 操作3 each its own paragraph). Verbatim means wording unchanged, not one unbroken block.
 - Put self-test and recall questions at the very bottom of the note, in one section. The user does not read them; they exist for a future AI to quiz from, so each question must target a known weak point, not generic coverage.
 - If a restatement or hand-drawn process is inaccurate, keep the original visible and mark the correction separately. Never silently rewrite it or cover it with the standard answer.
@@ -41,7 +42,11 @@ Do not silently replace the user's model with a standard answer. Preserve the us
 ## Explain with process, relations and boundaries
 
 - Prefer visualizations for processes: step animations, state tables, tree diagrams, relation diagrams and before/after states.
+- When a definition is a list of conditions, give each condition its own image demonstration instead of covering all conditions with one summary diagram. Save those images so the same pictures can be embedded in the note.
 - For algorithms, use a step-by-step animation when available. Make the example large enough and slow enough for the user to observe when they ask for more time or a bigger tree.
+- Do not make animation examples overly simple. Include cases where several conditions occur together, such as an existing left child during a rotation and the subtree that must be transferred.
+- For heap processes, show the array state and the complete-binary-tree state in the same synchronized step animation: the array carries calculation and option matching, while the tree makes parent-child comparisons visible.
+- For process algorithms the user wants to memorise by animation (rotations, heap adjustment, quicksort partition), also save a self-contained step-by-step HTML animation file into the vault beside the note and embed it in the note body (HTML Embed plugin), keeping a plain link and a static image so the file is never orphaned and the note still reads without the plugin.
 - For concept relations, draw the relation instead of listing definitions side by side. Label what each arrow decides, defines or implements, then anchor it with one concrete example.
 - Name the version being taught before showing code or complexity claims. Separate textbook original, common standard form and optimized variant; never present an optimized variant as canonical.
 - Declare conventions that change the answer before deriving anything: index base, root level, array offsets, branch encoding, tie-breaking, field names and similar choices.

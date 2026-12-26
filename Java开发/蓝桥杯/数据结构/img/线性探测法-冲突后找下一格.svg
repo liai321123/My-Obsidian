@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="360" viewBox="0 0 920 360">
+<rect width="920" height="360" fill="#ffffff"/>
+<text x="40" y="52" font-family="sans-serif" font-size="30" font-weight="700" fill="#17202a">线性探测法：冲突了，就往后找下一格</text>
+<text x="40" y="92" font-family="sans-serif" font-size="20" fill="#52616f">表长 m = 11，H(key) = key mod 11；23、34、45 的哈希地址都是 1</text>
+<g font-family="sans-serif" text-anchor="middle">
+  <g><rect x="40" y="140" width="70" height="76" rx="10" fill="#eef3f7" stroke="#b8c6d1"/><text x="75" y="185" font-size="22" fill="#52616f">空</text><text x="75" y="240" font-size="18" fill="#52616f">0</text></g>
+  <g><rect x="118" y="140" width="70" height="76" rx="10" fill="#ffe8cc" stroke="#e8890c" stroke-width="3"/><text x="153" y="187" font-size="26" font-weight="700" fill="#17202a">23</text><text x="153" y="240" font-size="18" fill="#52616f">1</text></g>
+  <g><rect x="196" y="140" width="70" height="76" rx="10" fill="#dff3e4" stroke="#2e9e5b" stroke-width="3"/><text x="231" y="187" font-size="26" font-weight="700" fill="#17202a">34</text><text x="231" y="240" font-size="18" fill="#52616f">2</text></g>
+  <g><rect x="274" y="140" width="70" height="76" rx="10" fill="#e3ecff" stroke="#3b6fe0" stroke-width="3"/><text x="309" y="187" font-size="26" font-weight="700" fill="#17202a">45</text><text x="309" y="240" font-size="18" fill="#52616f">3</text></g>
+  <g><rect x="352" y="140" width="70" height="76" rx="10" fill="#eef3f7" stroke="#b8c6d1"/><text x="387" y="185" font-size="22" fill="#52616f">空</text><text x="387" y="240" font-size="18" fill="#52616f">4</text></g>
+  <g><rect x="430" y="140" width="70" height="76" rx="10" fill="#eef3f7" stroke="#b8c6d1"/><text x="465" y="185" font-size="22" fill="#52616f">空</text><text x="465" y="240" font-size="18" fill="#52616f">5</text></g>
+  <g><rect x="508" y="140" width="70" height="76" rx="10" fill="#eef3f7" stroke="#b8c6d1"/><text x="543" y="185" font-size="22" fill="#52616f">空</text><text x="543" y="240" font-size="18" fill="#52616f">6</text></g>
+  <g><rect x="586" y="140" width="70" height="76" rx="10" fill="#eef3f7" stroke="#b8c6d1"/><text x="621" y="185" font-size="22" fill="#52616f">空</text><text x="621" y="240" font-size="18" fill="#52616f">7</text></g>
+  <g><rect x="664" y="140" width="70" height="76" rx="10" fill="#eef3f7" stroke="#b8c6d1"/><text x="699" y="185" font-size="22" fill="#52616f">空</text><text x="699" y="240" font-size="18" fill="#52616f">8</text></g>
+  <g><rect x="742" y="140" width="70" height="76" rx="10" fill="#eef3f7" stroke="#b8c6d1"/><text x="777" y="185" font-size="22" fill="#52616f">空</text><text x="777" y="240" font-size="18" fill="#52616f">9</text></g>
+  <g><rect x="820" y="140" width="70" height="76" rx="10" fill="#eef3f7" stroke="#b8c6d1"/><text x="855" y="185" font-size="22" fill="#52616f">空</text><text x="855" y="240" font-size="18" fill="#52616f">10</text></g>
+</g>
+<text x="40" y="292" font-family="sans-serif" font-size="21" fill="#17202a">23 放 1；34 本想放 1，被占 → 往后一格放 2；45 本想放 1，1、2 都被占 → 放 3。</text>
+<text x="40" y="330" font-family="sans-serif" font-size="20" fill="#52616f">探测序列：H(key)，H(key)+1，H(key)+2，…，全部对表长 m 取模，走到表尾就绕回开头。</text>
+</svg>

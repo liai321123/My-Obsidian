@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>平衡二叉树左右旋动画</title>
+<style>
+body{font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;margin:0;padding:20px;background:#fff;color:#17202a}
+.card{max-width:900px;margin:auto;border:1px solid #d7dee8;border-radius:18px;padding:20px;box-shadow:0 8px 28px rgba(15,23,42,.08)}
+h1{font-size:24px;margin:0 0 6px}.sub{color:#64748b;margin-bottom:10px}svg{width:100%;height:auto;display:block}
+.note{min-height:76px;line-height:1.65;font-size:17px}.bad{color:#dc2626;font-weight:700}.good{color:#15803d;font-weight:700}.blue{color:#2563eb;font-weight:700}.purple{color:#7c3aed;font-weight:700}
+button{border:1px solid #cbd5e1;background:#f8fafc;border-radius:9px;padding:8px 14px;margin-right:8px;cursor:pointer;font-size:15px}
+button:hover{background:#eef4ff}
+</style></head><body><div class="card">
+<h1>平衡二叉树：复杂情况左右旋</h1>
+<div class="sub" id="sub"></div>
+<svg id="svg" viewBox="0 0 820 430" role="img" aria-label="平衡二叉树旋转动画"></svg>
+<div class="note" id="note"></div>
+<button id="prev">上一步</button><button id="play">播放</button><button id="next">下一步</button><button id="reset">重置</button>
+</div>
+<script>
+const steps=[
+{t:'RR 型左旋前：30 已有左孩子 20，50 也有左孩子 40',nodes:[[30,410,55],[20,250,155,'blue'],[50,570,155],[40,470,260,'purple'],[60,670,260]],edges:[[30,20],[30,50],[50,40],[50,60]],note:'两种已有子树同时存在：<span class="blue">20</span> 在 30 左边，<span class="purple">40</span> 在 50 左边。'},
+{t:'插入 70：30 的右子树过长',nodes:[[30,360,50],[20,210,150,'blue'],[50,540,150],[40,440,255,'purple'],[60,650,255],[70,735,355]],edges:[[30,20],[30,50],[50,40],[50,60],[60,70]],note:'右子树高度比左子树多 2，问题在右孩子的右子树，所以是 <span class="bad">RR 型</span>，做左旋。'},
+{t:'左旋：50 上升，40 转移',nodes:[[50,470,55],[30,300,165],[20,175,275,'blue'],[40,425,275,'purple'],[60,645,165],[70,730,275]],edges:[[50,30],[30,20],[30,40],[50,60],[60,70]],note:'<span class="good">20 不动；40 从 50 的左孩子转移为 30 的右孩子。</span>中序仍为 20、30、40、50、60、70。'},
+{t:'LL 型右旋前：50 已有右孩子 60，30 也有右孩子 40',nodes:[[50,410,55],[30,250,155],[60,570,155,'blue'],[20,150,260],[40,350,260,'purple']],edges:[[50,30],[50,60],[30,20],[30,40]],note:'镜像情况：<span class="blue">60</span> 在 50 右边，<span class="purple">40</span> 在 30 右边。'},
+{t:'插入 10：50 的左子树过长',nodes:[[50,460,50],[30,280,150],[60,610,150,'blue'],[20,170,250],[40,380,250,'purple'],[10,90,355]],edges:[[50,30],[50,60],[30,20],[30,40],[20,10]],note:'左子树高度比右子树多 2，问题在左孩子的左子树，所以是 <span class="bad">LL 型</span>，做右旋。'},
+{t:'右旋：30 上升，40 转移',nodes:[[30,350,55],[20,175,165],[50,525,165],[10,90,275],[40,440,275,'purple'],[60,650,275,'blue']],edges:[[30,20],[30,50],[20,10],[50,40],[50,60]],note:'<span class="good">60 不动；40 从 30 的右孩子转移为 50 的左孩子。</span>中序仍为 10、20、30、40、50、60。'}
+];
+let i=0,timer=null;
+const svg=document.getElementById('svg'),sub=document.getElementById('sub'),note=document.getElementById('note');
+const color=c=>c==='blue'?'#2563eb':c==='purple'?'#7c3aed':'#0f766e';
+function render(){const x=steps[i],pos={};x.nodes.forEach(a=>pos[a[0]]=a);sub.textContent=(i+1)+' / '+steps.length+' · '+x.t;note.innerHTML=x.note;let h='';
+x.edges.forEach(e=>{const a=pos[e[0]],b=pos[e[1]];h+='<line x1="'+a[1]+'" y1="'+a[2]+'" x2="'+b[1]+'" y2="'+b[2]+'" stroke="#94a3b8" stroke-width="4"/>'});
+x.nodes.forEach(a=>{h+='<circle cx="'+a[1]+'" cy="'+a[2]+'" r="37" fill="#fff" stroke="'+color(a[3])+'" stroke-width="5"/><text x="'+a[1]+'" y="'+(a[2]+7)+'" text-anchor="middle" font-size="22" font-weight="700" fill="#17202a">'+a[0]+'</text>'});
+svg.innerHTML=h}
+document.getElementById('prev').onclick=()=>{i=Math.max(0,i-1);render()};
+document.getElementById('next').onclick=()=>{i=Math.min(steps.length-1,i+1);render()};
+document.getElementById('reset').onclick=()=>{i=0;render()};
+document.getElementById('play').onclick=e=>{if(timer){clearInterval(timer);timer=null;e.target.textContent='播放';return}e.target.textContent='暂停';timer=setInterval(()=>{if(i>=steps.length-1){clearInterval(timer);timer=null;e.target.textContent='播放';return}i++;render()},2000)};
+render();
+</script></body></html>
