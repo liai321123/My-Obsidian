@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>建立初始小顶堆动画</title></head><body>
+<div style="box-sizing:border-box;font-family:system-ui,sans-serif;color:var(--hatch-widget-text,#172033);background:var(--hatch-widget-bg,#fff);padding:14px;max-width:780px;margin:auto">
+<div style="font-size:20px;font-weight:750">建立初始小顶堆</div>
+<div style="color:var(--hatch-widget-muted,#667085);font-size:14px;margin:4px 0 12px">序列 48、70、65、33、24、56、12、92；下标从1开始，小顶堆选较小孩子比较，数组与完全二叉树同步。</div>
+<div id="note" style="min-height:48px;padding:10px 12px;border:1px solid var(--hatch-widget-border,#d7deea);border-radius:12px;background:var(--hatch-widget-surface,#f7f9fc);font-size:16px;line-height:1.5"></div>
+<div style="font-weight:700;margin:14px 0 7px">数组</div><div id="arr" style="display:grid;grid-template-columns:repeat(8,1fr);gap:6px"></div>
+<div style="font-weight:700;margin:16px 0 2px">同一状态的完全二叉树</div><svg id="tree" viewBox="0 0 720 300" style="width:100%;height:auto;display:block"></svg>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button id="prev">上一步</button><button id="play">播放</button><button id="next">下一步</button><button id="reset">重置</button></div>
+<div id="count" style="text-align:center;color:var(--hatch-widget-muted,#667085);font-size:13px;margin-top:8px"></div></div>
+<style>button{padding:8px 14px;border-radius:999px;border:1px solid var(--hatch-widget-border,#d7deea);background:var(--hatch-widget-surface,#fff);color:var(--hatch-widget-text,#172033)}#next{background:var(--hatch-widget-accent,#2456a6);color:var(--hatch-widget-on-accent,#fff);border:0}</style>
+<script>
+const steps=[
+{a:[48,70,65,33,24,56,12,92],h:[],t:'初始数组看成完全二叉树。n=8，最后一个双亲下标为4。'},
+{a:[48,70,65,33,24,56,12,92],h:[4,8],t:'找双亲 i=4：33 与左孩子92比较，33更小，不交换。'},
+{a:[48,70,65,33,24,56,12,92],h:[3,6,7],t:'i=3：65的孩子是56、12，选较小孩子12。'},
+{a:[48,70,12,33,24,56,65,92],h:[3,7],t:'65与12交换，12上浮；65到叶子，停止。'},
+{a:[48,70,12,33,24,56,65,92],h:[2,4,5],t:'i=2：70的孩子是33、24，选较小孩子24。'},
+{a:[48,24,12,33,70,56,65,92],h:[2,5],t:'70与24交换，70到叶子，停止。'},
+{a:[48,24,12,33,70,56,65,92],h:[1,2,3],t:'i=1：根48的孩子是24、12，选较小孩子12。'},
+{a:[12,24,48,33,70,56,65,92],h:[1,3],t:'48与12交换，12成为根；48沉到下标3。'},
+{a:[12,24,48,33,70,56,65,92],h:[3,6,7],t:'进入子树：48再与56、65比较，不交换。初始小顶堆建成。'}];
+let idx=0,timer=null;const pos={1:[360,42],2:[190,122],3:[530,122],4:[105,205],5:[275,205],6:[445,205],7:[615,205],8:[60,278]};const edges=[[1,2],[1,3],[2,4],[2,5],[3,6],[3,7],[4,8]];
+function render(){const s=steps[idx];note.textContent=s.t;arr.innerHTML=s.a.map((v,i)=>`<div style="text-align:center;padding:8px 2px;border-radius:10px;border:2px solid ${s.h.includes(i+1)?'var(--hatch-widget-accent,#2456a6)':'var(--hatch-widget-border,#d7deea)'};background:${s.h.includes(i+1)?'var(--hatch-widget-surface-muted,#dbeafe)':'var(--hatch-widget-surface,#fff)'}"><div style="font-size:11px;color:var(--hatch-widget-muted,#667085)">${i+1}</div><div style="font-size:19px;font-weight:750">${v}</div></div>`).join('');
+let svg=edges.map(([u,v])=>`<line x1="${pos[u][0]}" y1="${pos[u][1]}" x2="${pos[v][0]}" y2="${pos[v][1]}" stroke="var(--hatch-widget-border,#b8c4d8)" stroke-width="3"/>`).join('');
+svg+=s.a.map((v,i)=>{const p=pos[i+1],on=s.h.includes(i+1);return `<circle cx="${p[0]}" cy="${p[1]}" r="27" fill="${on?'var(--hatch-widget-surface-muted,#dbeafe)':'var(--hatch-widget-surface,#fff)'}" stroke="${on?'var(--hatch-widget-accent,#2456a6)':'var(--hatch-widget-border,#98a6bb)'}" stroke-width="${on?4:2}"/><text x="${p[0]}" y="${p[1]+7}" text-anchor="middle" font-size="19" font-weight="750" fill="var(--hatch-widget-text,#172033)">${v}</text>`}).join('');
+tree.innerHTML=svg;count.textContent=`第 ${idx+1} / ${steps.length} 步`;prev.disabled=idx===0;next.disabled=idx===steps.length-1}
+function stop(){if(timer){clearInterval(timer);timer=null;play.textContent='播放'}}
+prev.onclick=()=>{stop();idx=Math.max(0,idx-1);render()};next.onclick=()=>{stop();idx=Math.min(steps.length-1,idx+1);render()};reset.onclick=()=>{stop();idx=0;render()};
+play.onclick=()=>{if(timer){stop();return}if(idx===steps.length-1)idx=0;play.textContent='暂停';timer=setInterval(()=>{if(idx>=steps.length-1){stop();return}idx++;render()},1300);render()};render();
+</script>
+</body></html>
