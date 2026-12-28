@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>离散数学总复习</title>
+<style>
+:root{
+  --bg:#f4f5f7; --paper:#ffffff; --ink:#1c2430; --muted:#5b6572;
+  --line:#dde2e8; --accent:#0f766e; --accent-soft:#e6f4f1;
+  --warn:#b42318; --warn-soft:#fdf0ee; --gold:#9a6a00; --gold-soft:#fdf6e0;
+  --violet:#5b4bc4; --violet-soft:#efedfb; --code:#eef1f5;
+  --shadow:0 1px 3px rgba(20,30,45,.07);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#12151a; --paper:#1a1e26; --ink:#e8ecf2; --muted:#9aa5b3;
+    --line:#2c333f; --accent:#2dd4bf; --accent-soft:#12312d;
+    --warn:#ff9d94; --warn-soft:#3a1d1a; --gold:#f2c94c; --gold-soft:#38300f;
+    --violet:#b3a8ff; --violet-soft:#272245; --code:#232a35;
+    --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  font-size:16.5px;line-height:1.78;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:60}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;
+  max-width:1180px;margin:0 auto;padding:26px 22px 70px;align-items:start}
+nav.toc{position:sticky;top:22px;background:var(--paper);border:1px solid var(--line);
+  border-radius:14px;padding:16px 14px;box-shadow:var(--shadow)}
+nav.toc .toc-title{font-size:.82rem;letter-spacing:.14em;color:var(--muted);margin:0 6px 10px}
+nav.toc a{display:block;color:var(--ink);text-decoration:none;padding:7px 10px;border-radius:8px;
+  font-size:.95rem;line-height:1.45;min-height:36px}
+nav.toc a:hover{background:var(--accent-soft)}
+nav.toc a.active{background:var(--accent-soft);color:var(--accent);font-weight:700}
+nav.toc a.sub{padding-left:26px;font-size:.88rem;color:var(--muted)}
+nav.toc a.sub.active{color:var(--accent)}
+.toc-tools{border-top:1px solid var(--line);margin-top:12px;padding-top:12px;display:grid;gap:8px}
+button.tool{font:inherit;font-size:.9rem;min-height:40px;border:1px solid var(--line);
+  background:var(--paper);color:var(--ink);border-radius:9px;cursor:pointer;padding:8px 10px}
+button.tool:hover{border-color:var(--accent);color:var(--accent)}
+main{min-width:0}
+section.chapter,section.panel{background:var(--paper);border:1px solid var(--line);
+  border-radius:16px;padding:30px 34px;margin-bottom:26px;box-shadow:var(--shadow);
+  scroll-margin-top:20px}
+h1{font-family:"Songti SC","STSong","SimSun",serif;font-size:2rem;line-height:1.3;margin:0 0 8px}
+h2{font-family:"Songti SC","STSong","SimSun",serif;font-size:1.62rem;line-height:1.35;
+  margin:0 0 6px;scroll-margin-top:20px}
+h3{font-size:1.16rem;margin:30px 0 8px;scroll-margin-top:20px}
+h3:first-of-type{margin-top:18px}
+h4{font-size:1rem;margin:20px 0 6px}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:1.5em}
+li{margin:4px 0}
+.lead{font-size:1.08rem}
+.muted{color:var(--muted)} .small{font-size:.9rem}
+.chapter-no{color:var(--accent);font-weight:700;letter-spacing:.1em;font-size:.85rem;margin:0}
+.question{background:var(--accent-soft);border-radius:10px;padding:12px 16px;margin:14px 0}
+.question b{color:var(--accent)}
+.formula{background:var(--code);border-radius:10px;padding:13px 16px;margin:12px 0;
+  text-align:center;font-size:1.05rem;overflow-wrap:anywhere;line-height:1.65}
+.f{font-family:"Times New Roman","Songti SC",serif;font-style:italic}
+.tag{display:inline-block;font-size:.74rem;line-height:1;padding:4px 8px;border-radius:99px;
+  vertical-align:2px;margin-left:6px;white-space:nowrap;font-weight:600}
+.tag.src{background:var(--code);color:var(--muted)}
+.tag.supp{background:var(--violet-soft);color:var(--violet)}
+.tag.emph{background:var(--warn-soft);color:var(--warn)}
+.callout{border-radius:10px;padding:13px 16px;margin:14px 0}
+.callout p:first-child{margin-top:0}.callout p:last-child{margin-bottom:0}
+.callout.warn{background:var(--warn-soft)}
+.callout.warn b:first-child{color:var(--warn)}
+.callout.key{background:var(--gold-soft)}
+.callout.key b:first-child{color:var(--gold)}
+.callout.example{background:var(--accent-soft)}
+.callout.example b:first-child{color:var(--accent)}
+.tbl{margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.94rem;line-height:1.55}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{background:var(--code);font-weight:700}
+td.c,th.c{text-align:center}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:stretch;gap:6px;margin:20px 0}
+.flow .node{background:var(--accent-soft);border-radius:12px;padding:14px 10px;text-align:center}
+.flow .node b{display:block;font-size:1.05rem;color:var(--accent)}
+.flow .node span{font-size:.85rem;color:var(--muted);line-height:1.5;display:block;margin-top:3px}
+.flow .arrow{align-self:center;color:var(--accent);font-size:1.3rem;font-weight:700}
+.bridge{border-top:2px dashed var(--line);margin-top:28px;padding-top:16px}
+.bridge b{color:var(--accent)}
+figure{margin:16px 0;text-align:center}
+figure svg{max-width:100%;height:auto}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:6px}
+details{border:1px solid var(--line);border-radius:10px;padding:4px 16px;margin:10px 0}
+summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weight:600;padding:6px 0}
+details .ans{border-top:1px solid var(--line);padding:10px 0 12px}
+.cheat{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cheat .card{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.cheat h4{margin-top:0;color:var(--accent)}
+.cheat ul{padding-left:1.25em;font-size:.93rem;line-height:1.65}
+.steps{counter-reset:step;list-style:none;padding-left:0}
+.steps li{counter-increment:step;position:relative;padding-left:42px;margin:10px 0}
+.steps li::before{content:counter(step);position:absolute;left:0;top:2px;width:28px;height:28px;
+  border-radius:50%;background:var(--accent);color:#fff;text-align:center;line-height:28px;
+  font-size:.88rem;font-weight:700}
+@media (prefers-color-scheme:dark){.steps li::before{color:#0b1512}}
+.proof{background:var(--code);border-radius:10px;padding:14px 18px;margin:12px 0;font-size:.97rem}
+.proof ol{margin:4px 0}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;padding:14px 12px 60px;gap:16px}
+  nav.toc{position:static;padding:10px 12px;border-radius:12px}
+  nav.toc .toc-title{display:none}
+  nav.toc .links{display:flex;flex-wrap:wrap;gap:4px}
+  nav.toc a{padding:7px 9px;font-size:.9rem}
+  nav.toc a.sub{display:none}
+  .toc-tools{grid-template-columns:1fr 1fr;margin-top:8px;padding-top:8px}
+  section.chapter,section.panel{padding:22px 18px}
+  h1{font-size:1.55rem} h2{font-size:1.35rem}
+  body{font-size:16px}
+  .flow{grid-template-columns:1fr;gap:4px}
+  .flow .arrow{transform:rotate(90deg);justify-self:center;line-height:1}
+  .cheat{grid-template-columns:1fr}
+  table{font-size:.86rem}
+  th,td{padding:6px 7px}
+}
+@media print{
+  body{background:#fff;color:#000;font-size:12pt}
+  #progress,nav.toc{display:none}
+  .layout{display:block;max-width:none;padding:0}
+  section.chapter,section.panel{border:none;box-shadow:none;border-radius:0;
+    padding:0 0 18px;margin:0;page-break-inside:auto}
+  h2{page-break-before:always}
+  section.panel h2,section:first-of-type h2{page-break-before:auto}
+  details{border:none;padding:0}
+  details .ans{display:block}
+  .formula,.proof,.question,.callout,th{background:#f2f2f2 !important;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="layout">
+<nav class="toc" aria-label="目录">
+  <p class="toc-title">目 录</p>
+  <div class="links">
+    <a href="#mainline">主线总览</a>
+    <a href="#ch1">一、命题逻辑</a>
+    <a class="sub" href="#ch1-normal">范式与主范式</a>
+    <a class="sub" href="#ch1-proof">推理证明</a>
+    <a href="#ch2">二、集合</a>
+    <a class="sub" href="#ch2-proof">包含与相等的证明</a>
+    <a href="#ch3">三、二元关系</a>
+    <a class="sub" href="#ch3-props">性质与闭包</a>
+    <a href="#ch4">四、函数</a>
+    <a href="#decision">考场决策表</a>
+    <a href="#cheatsheet">一页速记</a>
+    <a href="#selftest">自测清单</a>
+    <a href="#coverage">照片覆盖与缺口</a>
+  </div>
+  <div class="toc-tools">
+    <button class="tool" id="downloadBtn" type="button">导出为单个 HTML</button>
+    <button class="tool" id="expandBtn" type="button">展开全部自测答案</button>
+  </div>
+</nav>
+<main>
+
+<section class="panel" id="mainline">
+  <h1>离散数学总复习</h1>
+  <p class="lead">这份文件按老师最后一节课总复习的 31 张照片整理。照片本身是东一片西一片的课件页，这里把它们重新串成<strong>一条主线</strong>：每一章都在回答一个问题，上一章的产物正好是下一章的原料。</p>
+
+  <div class="flow" aria-label="主线图">
+    <div class="node"><b>命题逻辑</b><span>判真假<br>一句话是真是假</span></div>
+    <div class="arrow">→</div>
+    <div class="node"><b>集合</b><span>装对象<br>哪些东西算一伙</span></div>
+    <div class="arrow">→</div>
+    <div class="node"><b>二元关系</b><span>连对象<br>谁和谁有关系</span></div>
+    <div class="arrow">→</div>
+    <div class="node"><b>函数</b><span>定输出<br>每个输入唯一去向</span></div>
+  </div>
+
+  <p>串起来的关键就三句话：</p>
+  <ol>
+    <li><strong>集合的描述法用的是命题</strong>：B = {x | P(x)}，就是「把让命题 P(x) 为真的 x 装进来」。集合运算律（摩根律、分配律……）本质上就是逻辑等值式换了件衣服。</li>
+    <li><strong>关系就是有序对的集合</strong>：先用笛卡尔积 A×A 把所有可能的有序对装成一个大集合，再从里面挑一个子集，就是一个关系。所以关系的一切运算（逆、复合、闭包）都是在集合上做文章。</li>
+    <li><strong>函数是加了约束的关系</strong>：每个输入恰好对应一个输出。单射、满射、双射，就是在问这个特殊关系「挤不挤、漏不漏」。</li>
+  </ol>
+
+  <div class="tbl"><table>
+    <tr><th>阶段</th><th>研究对象</th><th>核心动作</th><th>给下一章的接口</th></tr>
+    <tr><td><b>命题逻辑</b></td><td>命题、公式</td><td>赋值判真假；等值变形；推理</td><td>描述法 {x | P(x)}；运算律 = 等值式</td></tr>
+    <tr><td><b>集合</b></td><td>元素组成的整体</td><td>并、交、差、补；证包含/相等</td><td>笛卡尔积 A×B 是有序对的集合</td></tr>
+    <tr><td><b>二元关系</b></td><td>A×B 的子集</td><td>逆、复合、幂；判性质；求闭包</td><td>函数 = 每输入唯一输出的关系</td></tr>
+    <tr><td><b>函数</b></td><td>特殊的二元关系</td><td>判单射/满射/双射；复合</td><td>回到逻辑：定义全是量词命题</td></tr>
+  </table></div>
+
+  <h3>怎么读这份文件</h3>
+  <ul>
+    <li>每章统一结构：<strong>解决什么问题 → 核心定义 → 操作方法 → 完整小例题 → 易错点 → 与下一章的连接</strong>。复习时先只看每章开头的「问题」和结尾的「连接」，主线就不会断。</li>
+    <li><span class="tag src">PPT 页码</span> 表示该内容来自老师课件照片，可回原图核对。</li>
+    <li><span class="tag supp">串联补充</span> 表示照片没拍到、但不补上主线就接不通的内容（比如蕴涵的真值、笛卡尔积定义）。它不是老师原话，但都是这门课的标准内容，考试同样可能考。</li>
+    <li><span class="tag emph">老师强调</span> 表示照片上有红圈、划掉等现场标记，是老师特意提醒的地方。</li>
+    <li>末尾有考场决策表、一页速记和自测清单；最后说明照片只覆盖了课件 123 页中的 31 页，没拍到的部分列了页码段——<strong>没拍到不等于不考</strong>。</li>
+  </ul>
+</section>
+
+<section class="chapter" id="ch1">
+  <p class="chapter-no">第一章</p>
+  <h2>命题逻辑：先学会判真假</h2>
+  <div class="question"><b>这一章解决什么问题？</b> 把一句话拆成「最小判断 + 联结词」，然后不管这句话讲的是数学还是生活，只要知道每个小判断的真假，就能机械地算出整句话的真假；再进一步，判断两个说法是否永远同真同假（等价），以及从前提推出结论的推理是否站得住。</div>
+
+  <h3>1.1 命题与真值 <span class="tag src">PPT 5</span></h3>
+  <p><strong>命题</strong>是判断结果惟一的陈述句。判断的结果叫<strong>真值</strong>，只有两种：真（1）与假（0）。真值为真的叫真命题，为假的叫假命题。</p>
+  <ul>
+    <li>感叹句、祈使句、疑问句不是命题（「多美的校园！」「请关门」「你吃饭了吗？」）。</li>
+    <li>陈述句里的<strong>悖论</strong>（「我这句话是假的」）和判断结果不惟一确定的句子，也不是命题。</li>
+    <li>注意：「x &gt; 5」在 x 没定下来之前真假不惟一，还不是命题；代入 x = 7 就成了真命题。这正是后面集合描述法 {x | P(x)} 的用法。</li>
+  </ul>
+
+  <h3>1.2 联结词与复合命题 <span class="tag src">PPT 7</span></h3>
+  <p>五个联结词把简单命题拼成复合命题。读法和真值规则如下，其中蕴涵、等价的真值表照片没拍到，补上——这是全章最容易错的一格。</p>
+  <div class="tbl"><table>
+    <tr><th>联结词</th><th>读法</th><th>什么时候为真</th><th>什么时候为假</th></tr>
+    <tr><td class="c"><b>¬</b></td><td>否定（非）</td><td>与原命题相反</td><td>与原命题相反</td></tr>
+    <tr><td class="c"><b>∧</b></td><td>合取（且）</td><td>p、q 都真</td><td>至少一个假</td></tr>
+    <tr><td class="c"><b>∨</b></td><td>析取（或）</td><td>至少一个真</td><td>p、q 都假</td></tr>
+    <tr><td class="c"><b>→</b></td><td>蕴涵（如果…则…）</td><td>其余三种情况<span class="tag supp">串联补充</span></td><td><b>只有 p 真、q 假时为假</b></td></tr>
+    <tr><td class="c"><b>↔</b></td><td>等价（当且仅当）</td><td>p、q 真值相同<span class="tag supp">串联补充</span></td><td>p、q 真值不同</td></tr>
+  </table></div>
+  <div class="callout warn"><p><b>易错：蕴涵的「前件为假」。</b>「如果太阳从西边出来，那么我请你吃饭」——前件假，整个蕴涵按定义为真，不管后件如何。考试里 p→q 的成假赋值只有 p=1、q=0 一种，记住这一格，其余全真。</p></div>
+  <p><strong>优先级</strong>：¬ &gt; ∧ &gt; ∨ &gt; → &gt; ↔；同级无括号从左到右，有括号先算括号。<span class="tag src">PPT 7</span> 例：¬p ∧ q → r 先算 ¬p，再 ∧，最后 →，等价于 ((¬p) ∧ q) → r。</p>
+
+  <h3>1.3 公式的分类 <span class="tag src">PPT 12</span></h3>
+  <div class="tbl"><table>
+    <tr><th>类别</th><th>定义</th><th>例子</th></tr>
+    <tr><td><b>重言式（永真式）</b></td><td>无论怎样赋值，真值永为 1</td><td>p ∨ ¬p</td></tr>
+    <tr><td><b>永假式（矛盾式）</b></td><td>无论怎样赋值，真值永为 0</td><td>p ∧ ¬p</td></tr>
+    <tr><td><b>可满足式</b></td><td>存在一种赋值使真值为 1</td><td>p ∧ q（p=q=1 时为真）</td></tr>
+  </table></div>
+  <div class="callout warn"><p><b>易错：三类不是互斥的。</b>按上面的定义，重言式「存在赋值使真值为 1」也成立，所以<strong>重言式同时也是可满足式</strong>。题目问「下列哪些是可满足式」时别把重言式排除掉；只有永假式与另外两类互斥。</p></div>
+
+  <h3>1.4 等价与等值式 <span class="tag src">PPT 15、17</span></h3>
+  <p>设 A、B 是两个命题公式，若对其中所有命题变项的<strong>每一种赋值</strong>，A 与 B 的真值都相同，则称 A 等价于 B，记作 <b>A ⇔ B</b>。判断方法 1 是真值表法；方法 2 就是用下面的等值式一步步变形（等值演算）。</p>
+  <div class="callout warn"><p><b>易错：⇔ 和 ↔ 不是一回事。</b>A ↔ B 是一个公式，它本身有真有假；A ⇔ B 是在公式之外说的话（元语言），意思是「A、B 永远同真同假」。写证明时别混用。</p></div>
+  <div class="tbl"><table>
+    <tr><th>名称</th><th>等值式</th><th>来源</th></tr>
+    <tr><td>双重否定</td><td>¬¬A ⇔ A</td><td>PPT 17</td></tr>
+    <tr><td>等幂律</td><td>A ∨ A ⇔ A；A ∧ A ⇔ A</td><td>PPT 17</td></tr>
+    <tr><td>交换律</td><td>A ∨ B ⇔ B ∨ A；A ∧ B ⇔ B ∧ A</td><td>PPT 17</td></tr>
+    <tr><td>结合律</td><td>(A ∨ B) ∨ C ⇔ A ∨ (B ∨ C)；∧ 同理</td><td>PPT 17</td></tr>
+    <tr><td>分配律</td><td>A ∨ (B ∧ C) ⇔ (A ∨ B) ∧ (A ∨ C)；A ∧ (B ∨ C) ⇔ (A ∧ B) ∨ (A ∧ C)</td><td>PPT 17</td></tr>
+    <tr><td>摩根律</td><td>¬(A ∨ B) ⇔ ¬A ∧ ¬B；¬(A ∧ B) ⇔ ¬A ∨ ¬B</td><td><span class="tag supp">串联补充</span></td></tr>
+    <tr><td>蕴涵等值式</td><td>A → B ⇔ ¬A ∨ B</td><td><span class="tag supp">串联补充</span></td></tr>
+    <tr><td>吸收律</td><td>A ∨ (A ∧ B) ⇔ A；A ∧ (A ∨ B) ⇔ A</td><td><span class="tag supp">串联补充</span></td></tr>
+    <tr><td>同一律 / 零律</td><td>A ∨ 0 ⇔ A，A ∧ 1 ⇔ A；A ∨ 1 ⇔ 1，A ∧ 0 ⇔ 0</td><td><span class="tag supp">串联补充</span></td></tr>
+    <tr><td>排中律 / 矛盾律</td><td>A ∨ ¬A ⇔ 1；A ∧ ¬A ⇔ 0</td><td><span class="tag supp">串联补充</span></td></tr>
+  </table></div>
+  <p class="small muted">先记住照片上的五组，再补上下面五组——范式化简和推理证明全靠这张表。注意它和第二章集合运算律长得几乎一模一样（∨↔∪、∧↔∩、¬↔补），那不是巧合。</p>
+
+  <h3 id="ch1-normal">1.5 范式：把公式整理成标准形状 <span class="tag src">PPT 20、23</span></h3>
+  <p>先认三个零件：<strong>文字</strong>是命题变项及其否定（如 p、¬p）；<strong>简单析取式</strong>是若干文字用 ∨ 连起来（p ∨ ¬q）；<strong>简单合取式</strong>是若干文字用 ∧ 连起来（p ∧ ¬q）。<span class="tag src">PPT 20</span></p>
+  <p><span class="tag supp">串联补充</span> <strong>析取范式</strong> = 若干简单合取式的析取（先 ∧ 后 ∨，像 (p∧¬q) ∨ r）；<strong>合取范式</strong> = 若干简单析取式的合取（先 ∨ 后 ∧，像 (p∨¬q) ∧ r）。一句话记：范式名字说的就是最外层那个联结词。</p>
+  <p><strong>求法三步</strong> <span class="tag src">PPT 23</span>：</p>
+  <ol class="steps">
+    <li><b>消去 →、↔</b>：用 A→B ⇔ ¬A∨B，A↔B ⇔ (A→B)∧(B→A) 换掉。</li>
+    <li><b>否定内移或消去</b>：用摩根律把 ¬ 推到单个变项前，双重否定消掉。</li>
+    <li><b>分配律展开</b>：求析取范式用 ∧ 对 ∨ 分配；求合取范式用 ∨ 对 ∧ 分配。</li>
+  </ol>
+  <div class="callout example">
+    <p><b>例题：求 A = (p → q) ∧ ¬r 的析取范式与合取范式。</b></p>
+    <p>① 消 →：A ⇔ (¬p ∨ q) ∧ ¬r。② 否定已在变项前。③ 这已经是「简单析取式 ∧ 简单析取式」，即<b>合取范式</b> (¬p ∨ q) ∧ ¬r。再用 ∧ 对 ∨ 分配得<b>析取范式</b>：(¬p ∧ ¬r) ∨ (q ∧ ¬r)。</p>
+  </div>
+
+  <h3>1.6 主范式：标准形状里的「身份证」 <span class="tag src">PPT 29、37</span></h3>
+  <p>普通范式不唯一（写法很多），主范式要求每一项都把<strong>全部变项</strong>凑齐，于是结果唯一，可以当公式的身份证比对。</p>
+  <p><span class="tag supp">串联补充</span> <strong>极小项</strong> m<sub>i</sub>：含全部变项的简单合取式，编码规则是变项取 1 用原形、取 0 用否定，如 p、q 两变项时 m<sub>2</sub>（10）= p ∧ ¬q。<strong>极大项</strong> M<sub>i</sub>：含全部变项的简单析取式，编码正好相反，1 用否定、0 用原形，如 M<sub>2</sub>（10）= ¬p ∨ q。极小项只在对应赋值下为真，极大项只在对应赋值下为假。</p>
+  <p><strong>方法二：真值表法</strong> <span class="tag src">PPT 37</span>——<b>成真</b>赋值对应的极小项析取起来 = 主析取范式；<b>成假</b>赋值对应的极大项合取起来 = 主合取范式。注意极大项编码要转化（与极小项相反）。</p>
+  <div class="callout example">
+    <p><b>例题：p → q 的主范式。</b><span class="tag supp">串联补充</span></p>
+    <div class="tbl"><table>
+      <tr><th class="c">p</th><th class="c">q</th><th class="c">p → q</th><th>对应项</th></tr>
+      <tr><td class="c">0</td><td class="c">0</td><td class="c">1</td><td>m<sub>0</sub> = ¬p ∧ ¬q</td></tr>
+      <tr><td class="c">0</td><td class="c">1</td><td class="c">1</td><td>m<sub>1</sub> = ¬p ∧ q</td></tr>
+      <tr><td class="c">1</td><td class="c">0</td><td class="c">0</td><td>M<sub>2</sub> = ¬p ∨ q</td></tr>
+      <tr><td class="c">1</td><td class="c">1</td><td class="c">1</td><td>m<sub>3</sub> = p ∧ q</td></tr>
+    </table></div>
+    <p>主析取范式：m<sub>0</sub> ∨ m<sub>1</sub> ∨ m<sub>3</sub>；主合取范式：M<sub>2</sub> = ¬p ∨ q。顺带验证了 A→B ⇔ ¬A∨B。</p>
+  </div>
+  <p><strong>方法一：等值添项法</strong> <span class="tag src">PPT 29</span>——先求普通范式；某项缺变项时，用同一律、排中律、矛盾律添上缺的文字（如 p ⇔ p ∧ (q ∨ ¬q)）；分配展开；用等幂律删重复项，按角标从小到大排序，用 m<sub>i</sub>（M<sub>i</sub>）表示。例：p ∨ q 的主析取范式 = (p∧(q∨¬q)) ∨ ((p∨¬p)∧q) = m<sub>3</sub> ∨ m<sub>2</sub> ∨ m<sub>1</sub>，排序得 m<sub>1</sub> ∨ m<sub>2</sub> ∨ m<sub>3</sub>。</p>
+  <p class="small muted">选哪种方法：变项少（2~3 个）真值表法最稳；公式已经接近范式时添项法更快。由主范式还能直接读出分类：主析取含全部 2<sup>n</sup> 个极小项 ⟺ 重言式；一个极小项都没有 ⟺ 永假式。</p>
+
+  <h3 id="ch1-proof">1.7 推理：从前提推出结论 <span class="tag src">PPT 39、48、52</span></h3>
+  <p>推理的形式结构：前提 A<sub>1</sub>, …, A<sub>k</sub>，结论 B。<strong>推理正确，当且仅当 A<sub>1</sub> ∧ A<sub>2</sub> ∧ … ∧ A<sub>k</sub> → B 是重言式</strong>，记作 A<sub>1</sub> ∧ … ∧ A<sub>k</sub> ⇒ B。<span class="tag src">PPT 39</span> 也就是说，证明推理正确 = 证明「前提全真时结论必真」。</p>
+  <p><span class="tag supp">串联补充</span> 直接证明最常用的规则（每步都要标依据）：</p>
+  <div class="tbl"><table>
+    <tr><th>规则</th><th>形式</th><th>怎么用</th></tr>
+    <tr><td>假言推理</td><td>A→B，A ⇒ B</td><td>有箭头又有前件，直接得后件</td></tr>
+    <tr><td>拒取式</td><td>A→B，¬B ⇒ ¬A</td><td>后件被否定，前件也得否定</td></tr>
+    <tr><td>假言三段论</td><td>A→B，B→C ⇒ A→C</td><td>箭头接力</td></tr>
+    <tr><td>析取三段论</td><td>A∨B，¬A ⇒ B</td><td>二选一排除一个</td></tr>
+    <tr><td>化简 / 合取</td><td>A∧B ⇒ A；A，B ⇒ A∧B</td><td>拆开合取 / 拼上合取</td></tr>
+    <tr><td>附加</td><td>A ⇒ A∨B</td><td>真命题析取任何命题仍真</td></tr>
+  </table></div>
+  <p><strong>附加前提法（CP 规则）</strong> <span class="tag src">PPT 48</span>：结论长得像 C → B 时，把 C 也加入前提，只需证出 B。原理：证 (前提 ∧ C) → B 是重言式，等价于证 前提 → (C → B)。</p>
+  <div class="callout example">
+    <p><b>例题（CP 规则）：前提 p→r，r→q，结论 p→q。</b></p>
+    <div class="proof"><ol>
+      <li>p（附加前提）</li>
+      <li>p→r（前提）</li>
+      <li>r（①②假言推理）</li>
+      <li>r→q（前提）</li>
+      <li>q（③④假言推理）——结论 p→q 得证</li>
+    </ol></div>
+  </div>
+  <p><strong>归谬法</strong> <span class="tag src">PPT 52</span>：把结论的否定加入前提，推出矛盾，则原结论成立。照片拍的是这道例题的前 4 步，下面补全：</p>
+  <div class="callout example">
+    <p><b>例题（归谬法）：前提 ¬(p∧q)∨r，r→s，¬s，p，结论 ¬q。</b></p>
+    <div class="proof"><ol>
+      <li>q（结论 ¬q 的否定，归谬假设）</li>
+      <li>p（前提）</li>
+      <li>p∧q（①②合取）</li>
+      <li>¬(p∧q)∨r（前提），即 (p∧q)→r</li>
+      <li>r（③④假言推理）</li>
+      <li>r→s（前提）</li>
+      <li>s（⑤⑥假言推理）</li>
+      <li>¬s（前提），与 ⑦ 矛盾</li>
+    </ol>
+    <p>假设 q 导致矛盾，故 ¬q 成立。∎</p></div>
+    <p class="small muted">照片上老师的走法是先由 r→s、¬s 用拒取式得 ¬r，再往下推，殊途同归；上面是补全的一种完整写法。</p>
+  </div>
+
+  <h3>本章易错点</h3>
+  <ul>
+    <li>蕴涵只在「真→假」时为假；前件假时整个蕴涵为真。</li>
+    <li>重言式也是可满足式，三类不互斥。</li>
+    <li>A ⇔ B（元语言等价）≠ A ↔ B（公式）。</li>
+    <li>主合取范式取<strong>成假</strong>赋值，且极大项编码与极小项相反。</li>
+    <li>推理每一步标依据；结论是蕴涵式先想 CP 规则，结论是否定式可想归谬法。</li>
+  </ul>
+
+  <div class="bridge"><p><b>与下一章的连接：</b>命题 P(x) 把「x 满足某个性质」判成真或假。把所有判为真的 x 装进一个袋子，就是集合的描述法 {x | P(x)}。下一章的集合运算律，你会发现就是本章等值式把 ∨、∧、¬ 换成 ∪、∩、补。</p></div>
+</section>
+
+<section class="chapter" id="ch2">
+  <p class="chapter-no">第二章</p>
+  <h2>集合：把对象装起来</h2>
+  <div class="question"><b>这一章解决什么问题？</b> 命题逻辑判的是单个对象的真假；集合把「所有满足条件的对象」打包成一个整体来运算和证明。后面关系、函数全都是特殊的集合，所以这一章的运算律和证明方法会一路用到最后。</div>
+
+  <h3>2.1 定义与表示 <span class="tag src">PPT 55</span></h3>
+  <ul>
+    <li><strong>列元素法</strong>：A = {1, 2, 3}，元素无序、不重复。</li>
+    <li><strong>描述法</strong>：B = {x | P(x)}，把让命题 P(x) 为真的 x 收进来——这就是第一章的接口。</li>
+    <li>常用数集：<b>N</b> 自然数、<b>Z</b> 整数、<b>Q</b> 有理数、<b>R</b> 实数、<b>C</b> 复数。注意本课程约定 <b>0 是自然数</b>，即 0 ∈ N。</li>
+  </ul>
+  <p><span class="tag supp">串联补充</span> <strong>子集</strong>：A ⊆ B 指 A 的每个元素都在 B 里，即 ∀x (x∈A → x∈B)；A = B 指 A ⊆ B 且 B ⊆ A。∈ 是元素与集合的关系，⊆ 是集合与集合的关系，别混：1 ∈ {1,2}，但 {1} ⊆ {1,2}。</p>
+
+  <h3>2.2 空集、全集与幂集 <span class="tag src">PPT 58、59</span></h3>
+  <ul>
+    <li><strong>空集 ∅</strong>：不含任何元素；∅ 是任何集合的子集（∅ ⊆ A 对一切 A 成立）；空集惟一。</li>
+    <li><strong>{∅} 不是 ∅</strong>：{∅} 是含有一个元素（这个元素恰好是空集）的集合，|{∅}| = 1，而 |∅| = 0。</li>
+    <li><strong>全集 E</strong>：讨论范围内最大的集合，具有相对性（换个问题 E 就换）；∀A (A ⊆ E)。补集永远是相对于 E 说的。</li>
+    <li><strong>幂集</strong> P(A) = {B | B ⊆ A}，即 A 的全部子集组成的集合。若 |A| = n，则 |P(A)| = 2<sup>n</sup>（每个元素「进或不进」两种选择）。</li>
+  </ul>
+  <div class="callout example">
+    <p><b>例题：A = {1,2,3} 的幂集。</b><span class="tag src">PPT 59</span></p>
+    <p>P(A) = { ∅, {1}, {2}, {3}, {1,2}, {1,3}, {2,3}, {1,2,3} }，共 2<sup>3</sup> = 8 个。按元素个数从 0 到 3 分组列，就不会漏。</p>
+  </div>
+
+  <h3>2.3 基本运算 <span class="tag src">PPT 62</span></h3>
+  <div class="tbl"><table>
+    <tr><th>运算</th><th>定义</th><th>对应逻辑</th></tr>
+    <tr><td>并 A ∪ B</td><td>{x | x∈A ∨ x∈B}</td><td>∨</td></tr>
+    <tr><td>交 A ∩ B</td><td>{x | x∈A ∧ x∈B}</td><td>∧</td></tr>
+    <tr><td>差 A − B</td><td>{x | x∈A ∧ x∉B}</td><td>∧ ¬</td></tr>
+    <tr><td>对称差 A ⊕ B</td><td>(A−B) ∪ (B−A) = (A∪B) − (A∩B)</td><td>恰在一个里面</td></tr>
+    <tr><td>补集 Ã（~A）</td><td>E − A</td><td>¬（相对全集 E）</td></tr>
+  </table></div>
+  <div class="callout example">
+    <p><b>例题：E = {1,2,3,4,5}，A = {1,2,3}，B = {3,4}。</b></p>
+    <p>A∪B = {1,2,3,4}；A∩B = {3}；A−B = {1,2}；B−A = {4}；A⊕B = {1,2,4}；Ã = {4,5}。对称差就是「只属于一个集合的元素」，公共的 3 被去掉。</p>
+  </div>
+
+  <h3>2.4 运算律 <span class="tag src">PPT 68</span></h3>
+  <div class="tbl"><table>
+    <tr><th>名称</th><th>律</th></tr>
+    <tr><td>摩根律</td><td>~(A∪B) = ~A ∩ ~B；~(A∩B) = ~A ∪ ~B</td></tr>
+    <tr><td>差的摩根</td><td>A−(B∪C) = (A−B) ∩ (A−C)；A−(B∩C) = (A−B) ∪ (A−C)</td></tr>
+    <tr><td>交换律</td><td>A∪B = B∪A；A∩B = B∩A；A⊕B = B⊕A</td></tr>
+    <tr><td>结合律</td><td>(A∪B)∪C = A∪(B∪C)；∩、⊕ 同理</td></tr>
+    <tr><td>分配律</td><td>A∪(B∩C) = (A∪B)∩(A∪C)；A∩(B∪C) = (A∩B)∪(A∩C)；A∩(B⊕C) = (A∩B)⊕(A∩C)</td></tr>
+  </table></div>
+  <div class="callout warn">
+    <p><b>老师划掉的一行</b> <span class="tag emph">老师强调</span>：课件表里 A∪(B⊕C) = (A∪B)⊕(A∪C) 被划掉了——<b>∪ 对 ⊕ 不能分配</b>，不要当成成立的律。反例：A={1}，B={1}，C=∅，左边 {1}∪{1}={1}，右边 {1}⊕{1}=∅。只有 ∩ 对 ⊕ 可以分配。</p>
+  </div>
+
+  <h3 id="ch2-proof">2.5 证明包含与相等 <span class="tag src">PPT 78</span></h3>
+  <div class="tbl"><table>
+    <tr><th>目标</th><th>方法</th><th>思路</th></tr>
+    <tr><td rowspan="3"><b>证 X ⊆ Y</b></td><td>命题演算法</td><td>任取 x∈X，用逻辑等值式把「x∈X」推到「x∈Y」</td></tr>
+    <tr><td>包含传递法</td><td>找中间集合 Z，证 X⊆Z 且 Z⊆Y</td></tr>
+    <tr><td>等价条件法</td><td>用 X⊆Y 的等价说法，如 X∩Y=X、X∪Y=Y、~Y⊆~X</td></tr>
+    <tr><td rowspan="2"><b>证 X = Y</b></td><td>命题演算法</td><td>任取 x，证 x∈X ⇔ x∈Y</td></tr>
+    <tr><td>等式代入法 <span class="tag emph">老师强调</span></td><td>用运算律把一边一步步变形成另一边（照片上红圈圈出）</td></tr>
+  </table></div>
+  <div class="callout example">
+    <p><b>例题 1（命题演算法）：证 A−(B∪C) = (A−B)∩(A−C)。</b></p>
+    <div class="proof">
+      <p>任取 x：x ∈ A−(B∪C) ⇔ x∈A ∧ x∉(B∪C) ⇔ x∈A ∧ ¬(x∈B ∨ x∈C)<br>
+      ⇔ x∈A ∧ x∉B ∧ x∉C（摩根律）<br>
+      ⇔ (x∈A ∧ x∉B) ∧ (x∈A ∧ x∉C) ⇔ x ∈ (A−B)∩(A−C)。∎</p>
+      <p class="small muted">看出来了吗：集合恒等式的证明，就是把 ∈ 翻译成命题后做第一章的等值演算。</p>
+    </div>
+    <p><b>例题 2（等式代入法）：证 (A−B) ∪ (A∩B) = A。</b></p>
+    <div class="proof">
+      <p>(A−B) ∪ (A∩B) = (A∩~B) ∪ (A∩B) = A ∩ (~B ∪ B) = A ∩ E = A。∎</p>
+      <p class="small muted">每一步标依据：差的定义、分配律、排中律、同一律——和逻辑等值演算完全同构。</p>
+    </div>
+  </div>
+
+  <h3>本章易错点</h3>
+  <ul>
+    <li>∅ ⊆ A 恒成立；但 ∅ ≠ {∅}，|∅|=0，|{∅}|=1。</li>
+    <li>补集相对全集 E，题目没给 E 时先确认讨论范围。</li>
+    <li>∪ 对 ⊕ 不分配（老师划掉的那行）；∩ 对 ⊕ 才分配。</li>
+    <li>0 ∈ N（本课程约定）。</li>
+    <li>∈ 与 ⊆ 分清：元素对集合用 ∈，集合对集合用 ⊆。</li>
+  </ul>
+
+  <div class="bridge"><p><b>与下一章的连接：</b>把两个集合的元素配成有序对 ⟨x, y⟩，所有有序对装成的集合叫笛卡尔积。从笛卡尔积里挑一个子集——就是下一章的二元关系。所以关系不是新东西，它就是「有序对的集合」，本章的运算和证明方法全部继续有效。</p></div>
+</section>
+
+<section class="chapter" id="ch3">
+  <p class="chapter-no">第三章</p>
+  <h2>二元关系：有序对的集合</h2>
+  <div class="question"><b>这一章解决什么问题？</b> 集合只管「谁在里面」，不管元素之间有没有联系。关系把联系本身变成一个集合来运算：可以求逆、复合、幂，可以判它有没有自反/对称/传递等性质，性质不够还能用闭包「最小地补齐」。函数就是下一章对关系再加一条约束。</div>
+
+  <h3>3.1 从笛卡尔积到关系 <span class="tag supp">串联补充</span></h3>
+  <p><strong>笛卡尔积</strong> A×B = {⟨x, y⟩ | x∈A ∧ y∈B}，是有序对的集合（⟨x,y⟩ ≠ ⟨y,x⟩，除非 x=y）。<strong>二元关系</strong> R 就是 A×B 的一个子集：R ⊆ A×B；⟨x,y⟩∈R 也写作 xRy。A 上的关系指 R ⊆ A×A。</p>
+  <p><strong>定义域</strong> dom R = {x | ∃y ⟨x,y⟩∈R}（所有第一分量），<strong>值域</strong> ran R = {y | ∃x ⟨x,y⟩∈R}（所有第二分量），域 fld R = dom R ∪ ran R。<span class="tag src">PPT 89 目录</span></p>
+  <p><strong>三个重要特例</strong> <span class="tag src">PPT 83</span>：空关系 ∅；全域关系 E<sub>A</sub> = A×A = {⟨x,y⟩ | x∈A ∧ y∈A}；恒等关系 I<sub>A</sub> = {⟨x,x⟩ | x∈A}（每个元素只和自己配对）。</p>
+
+  <h3>3.2 三种表示法 <span class="tag src">PPT 84</span></h3>
+  <p>集合表达式、关系矩阵、关系图，三种表示说的是同一件事，考试里经常要求互换。</p>
+  <div class="callout example">
+    <p><b>例题：A = {1,2,3}，R<sub>1</sub> = {⟨1,1⟩, ⟨1,2⟩, ⟨1,3⟩, ⟨2,2⟩, ⟨2,3⟩, ⟨3,3⟩}。</b><span class="tag src">PPT 84</span></p>
+    <p>关系矩阵（第 i 行第 j 列为 1 ⟺ ⟨i,j⟩∈R）：</p>
+    <div class="formula">M = ⎡1&nbsp;1&nbsp;1⎤<br>⎢0&nbsp;1&nbsp;1⎥<br>⎣0&nbsp;0&nbsp;1⎦</div>
+    <figure>
+      <svg width="340" height="150" viewBox="0 0 340 150" role="img" aria-label="R1 的关系图：1、2、3 各有自环，另有 1 到 2、1 到 3、2 到 3 的边">
+        <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="currentColor"/></marker></defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M48,52 C30,20 78,20 62,50" marker-end="url(#arr)"/>
+          <path d="M168,52 C150,20 198,20 182,50" marker-end="url(#arr)"/>
+          <path d="M288,52 C270,20 318,20 302,50" marker-end="url(#arr)"/>
+          <path d="M78,78 L142,78" marker-end="url(#arr)"/>
+          <path d="M198,78 L262,78" marker-end="url(#arr)"/>
+          <path d="M72,96 C130,140 230,140 278,96" marker-end="url(#arr)"/>
+        </g>
+        <g fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8">
+          <circle cx="55" cy="78" r="22"/><circle cx="175" cy="78" r="22"/><circle cx="295" cy="78" r="22"/>
+        </g>
+        <g fill="currentColor" font-size="17" text-anchor="middle" font-weight="700">
+          <text x="55" y="84">1</text><text x="175" y="84">2</text><text x="295" y="84">3</text>
+        </g>
+      </svg>
+      <figcaption>R<sub>1</sub> 的关系图：每个顶点有自环（⟨x,x⟩），边 1→2、1→3、2→3。其实 R<sub>1</sub> 就是 {1,2,3} 上的「≤」关系。</figcaption>
+    </figure>
+    <p class="small muted">课件另一个例子 R<sub>2</sub> = {⟨x,y⟩ | x 是 y 的倍数}，是描述法表示。</p>
+  </div>
+
+  <h3>3.3 逆、复合与幂 <span class="tag src">PPT 89、90、92</span></h3>
+  <div class="formula">逆：R<sup>−1</sup> = {⟨y,x⟩ | ⟨x,y⟩∈R}　　复合：F∘G = {⟨x,y⟩ | ∃t (⟨x,t⟩∈F ∧ ⟨t,y⟩∈G)}</div>
+  <div class="callout warn"><p><b>复合顺序（全章最大的坑）：</b>本书用<strong>右复合</strong>，F∘G 是<b>先 F 后 G</b>（从左往右走）；有的教材用左复合（先 G 后 F），两者都可行，但做题必须按本书。并且一般 F∘G ≠ G∘F。<span class="tag src">PPT 90</span></p></div>
+  <div class="callout example">
+    <p><b>例题：F = {⟨1,2⟩, ⟨2,3⟩}，G = {⟨2,a⟩, ⟨3,b⟩}，求 F∘G。</b></p>
+    <p>先走 F 再走 G：1→2→a，2→3→b，所以 F∘G = {⟨1,a⟩, ⟨2,b⟩}。找「中间人」t：F 的第二分量要和 G 的第一分量接上。</p>
+  </div>
+  <p><span class="tag supp">串联补充</span> 目录里还有<strong>限制</strong> R↾A = {⟨x,y⟩∈R | x∈A}（只留第一分量在 A 里的对）和<strong>像</strong> R[A] = {y | ∃x∈A ⟨x,y⟩∈R}（A 中元素经 R 能到的地方）。<span class="tag src">PPT 89 目录</span></p>
+  <p><strong>幂</strong> R<sup>n</sup> 就是 n 个 R 复合（R<sup>1</sup>=R，R<sup>2</sup>=R∘R，…）。三种求法 <span class="tag src">PPT 92</span>：</p>
+  <ol>
+    <li><b>集合法</b>：做 n−1 次右复合。</li>
+    <li><b>关系矩阵法</b>：n 个矩阵相乘，相加用<strong>逻辑加</strong>（1+1=1，1+0=1，0+1=1，0+0=0），只问「通不通」，不数路径条数。</li>
+    <li><b>关系图法</b>：从 a 出发经 n 步能到达 b，就在 R<sup>n</sup> 的图里加边 a→b，查遍所有顶点。</li>
+  </ol>
+  <div class="callout example">
+    <p><b>例题：R = {⟨1,2⟩, ⟨2,3⟩, ⟨3,3⟩}，求 R<sup>2</sup>、R<sup>3</sup>。</b></p>
+    <p>两步可达：1→2→3，2→3→3，3→3→3，故 R<sup>2</sup> = {⟨1,3⟩, ⟨2,3⟩, ⟨3,3⟩}。再复合一次 R<sup>3</sup> = R<sup>2</sup>∘R = {⟨1,3⟩, ⟨2,3⟩, ⟨3,3⟩}，已经稳定。</p>
+  </div>
+
+  <h3 id="ch3-props">3.4 五种性质 <span class="tag src">PPT 97、98</span></h3>
+  <div class="tbl"><table>
+    <tr><th>性质</th><th>量词定义</th><th>表达式</th><th>关系矩阵</th><th>关系图</th></tr>
+    <tr><td><b>自反</b></td><td>∀x∈A，⟨x,x⟩∈R</td><td>I<sub>A</sub> ⊆ R</td><td>主对角全 1</td><td>每顶点有环</td></tr>
+    <tr><td><b>反自反</b></td><td>∀x∈A，⟨x,x⟩∉R</td><td>R ∩ I<sub>A</sub> = ∅</td><td>主对角全 0</td><td>无环</td></tr>
+    <tr><td><b>对称</b></td><td>⟨x,y⟩∈R ⇒ ⟨y,x⟩∈R</td><td>R = R<sup>−1</sup></td><td>对称矩阵</td><td>无单边（边都成对）</td></tr>
+    <tr><td><b>反对称</b></td><td>⟨x,y⟩∈R ∧ ⟨y,x⟩∈R ⇒ x=y</td><td>R ∩ R<sup>−1</sup> ⊆ I<sub>A</sub></td><td>—</td><td>无双向边（环除外）</td></tr>
+    <tr><td><b>传递</b></td><td>⟨x,y⟩∈R ∧ ⟨y,z⟩∈R ⇒ ⟨x,z⟩∈R</td><td>R<sup>2</sup> ⊆ R</td><td>M<sup>2</sup> 中 1 的位置 M 中也是 1</td><td>两步可达必一步可达</td></tr>
+  </table></div>
+  <div class="callout warn">
+    <p><b>易错：反对称 ≠ 不对称。</b>反对称允许 ⟨x,x⟩ 这种自环，只禁止 x≠y 时的双向边；「不对称」则是存在一条没有回边的边。一个关系可以既不对称也不反对称（如 {⟨1,2⟩,⟨2,1⟩,⟨2,3⟩}），也可以既对称又反对称（当且仅当 R ⊆ I<sub>A</sub>，只有自环）。判性质时逐条按定义查，别凭名字猜。</p>
+    <p><b>例：</b>3.2 的 R<sub>1</sub>（≤关系）：自反 ✓、反自反 ✗、对称 ✗（⟨1,2⟩ 在而 ⟨2,1⟩ 不在）、反对称 ✓、传递 ✓。</p>
+  </div>
+
+  <h3>3.5 闭包：最小地补齐性质 <span class="tag src">PPT 99、101、102、106</span></h3>
+  <p>R 的闭包 R′ 要同时满足三条 <span class="tag src">PPT 99</span>：(1) R′ 具有该性质；(2) R ⊆ R′（只加不删）；(3) <strong>最小性</strong>——任何其他满足 (1)(2) 的关系都包含 R′。说白了：补到刚好够，一条边不多加。</p>
+  <div class="tbl"><table>
+    <tr><th>闭包</th><th>集合构造</th><th>矩阵构造</th><th>图构造</th></tr>
+    <tr><td>自反 r(R)</td><td>R ∪ I<sub>A</sub></td><td>M<sub>r</sub> = M + E</td><td>每顶点缺环就加环 <span class="tag src">PPT 102</span></td></tr>
+    <tr><td>对称 s(R)</td><td>R ∪ R<sup>−1</sup></td><td>M<sub>s</sub> = M + M<sup>T</sup></td><td>每条单边补上回边</td></tr>
+    <tr><td>传递 t(R)</td><td>∪<sub>n≥1</sub> R<sup>n</sup></td><td>M<sub>t</sub> = M + M<sup>2</sup> + M<sup>3</sup> + …</td><td>x<sub>i</sub> 经若干步可达 x<sub>j</sub> 就加边 x<sub>i</sub>→x<sub>j</sub>，查遍所有顶点 <span class="tag src">PPT 106</span></td></tr>
+  </table></div>
+  <p class="small muted">集合构造与对称闭包图构造照片未拍到，按定义补齐 <span class="tag supp">串联补充</span>；矩阵公式中 E 是单位矩阵，M<sup>T</sup> 是转置，元素相加用逻辑加 <span class="tag src">PPT 101</span>。有限集上 |A|=n 时传递闭包加到 M<sup>n</sup> 即可（更长的路径必有重复顶点，绕圈不产生新可达）。</p>
+  <div class="callout example">
+    <p><b>例题：A = {1,2,3}，R = {⟨1,2⟩, ⟨2,3⟩}，求三种闭包。</b></p>
+    <ul>
+      <li>r(R) = R ∪ {⟨1,1⟩,⟨2,2⟩,⟨3,3⟩}（补三个环）</li>
+      <li>s(R) = R ∪ {⟨2,1⟩,⟨3,2⟩}（补两条回边）</li>
+      <li>t(R) = R ∪ {⟨1,3⟩}（1 两步到 3，补直达边）</li>
+    </ul>
+  </div>
+
+  <h3>3.6 两种重要关系 <span class="tag supp">串联补充</span></h3>
+  <p>照片没拍到这一段，但它是性质的「组装应用」，也是函数章之前最该补的一块：</p>
+  <ul>
+    <li><strong>等价关系</strong> = 自反 + 对称 + 传递。例：整数上的「同余」（x≡y mod n）、「同奇偶」。它把集合切成互不相交的等价类——分类就是等价关系。</li>
+    <li><strong>偏序关系</strong> = 自反 + 反对称 + 传递。例：数上的 ≤、集合上的 ⊆、3.2 的 R<sub>1</sub>。它表达「谁在谁前面」，但不要求任意两个都能比（所以叫偏序）。</li>
+  </ul>
+  <p class="small muted">记忆锚点：等价与偏序只差中间一条——对称 vs 反对称。判题时先查自反（主对角），再查中间那条，最后查传递（R<sup>2</sup>⊆R）。</p>
+
+  <h3>本章易错点</h3>
+  <ul>
+    <li>复合顺序：本书 F∘G 先 F 后 G；与函数复合的记号习惯相反（见 4.3）。</li>
+    <li>矩阵乘法用逻辑加 1+1=1，不是普通加法。</li>
+    <li>反对称允许自环；反对称 ≠ 不对称。</li>
+    <li>闭包只加边、加到最小；传递闭包要查所有步数，不只补两步。</li>
+    <li>关系图判传递：两步可达必须一步可达，漏一条捷径边就不传递。</li>
+  </ul>
+
+  <div class="bridge"><p><b>与下一章的连接：</b>关系里一个 x 可以连很多 y，也可以一个都不连。函数把规则收紧：<strong>每个输入恰好连一个输出</strong>。下一章的单射/满射/双射，就是在这个约束下继续问：输出会不会撞车（单射）、会不会有输出没人到达（满射）。</p></div>
+</section>
+
+<section class="chapter" id="ch4">
+  <p class="chapter-no">第四章</p>
+  <h2>函数：每个输入唯一输出的关系</h2>
+  <div class="question"><b>这一章解决什么问题？</b> 函数是关系加一条铁律：每个输入有且只有一个输出。这一章判三件事——输出撞不撞车（单射）、陪域漏不漏（满射）、两者兼备（双射）。照片只拍到最后两页（特殊函数与实例），定义部分按主线补齐并标明。</div>
+
+  <h3>4.1 函数的定义 <span class="tag supp">串联补充</span></h3>
+  <p>F 是 A 到 B 的<strong>函数</strong>（记 F: A→B），指 F ⊆ A×B 且满足：</p>
+  <ol>
+    <li><b>处处有定义</b>：dom F = A，每个 x∈A 都至少对应一个 y；</li>
+    <li><b>单值性</b>：每个 x 至多对应一个 y，即 ⟨x,y<sub>1</sub>⟩∈F ∧ ⟨x,y<sub>2</sub>⟩∈F ⇒ y<sub>1</sub>=y<sub>2</sub>。</li>
+  </ol>
+  <p>合起来：每个输入恰好一个输出，记 y = F(x)。A 叫定义域，B 叫<strong>陪域</strong>，ran F = {F(x) | x∈A} 叫值域，恒有 ran F ⊆ B。A 到 B 的全体函数组成的集合记 <b>B<sup>A</sup></b>；有限集时 |B<sup>A</sup>| = |B|<sup>|A|</sup>（每个输入独立选一个输出）。例：|A|=2，|B|=3，则共有 3<sup>2</sup>=9 个函数。</p>
+  <figure>
+    <svg width="360" height="170" viewBox="0 0 360 170" role="img" aria-label="函数示意图：左集合每个元素恰好一条箭头指向右集合">
+      <defs><marker id="arr2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="currentColor"/></marker></defs>
+      <ellipse cx="80" cy="85" rx="55" ry="72" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
+      <ellipse cx="280" cy="85" rx="55" ry="72" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
+      <g fill="currentColor" font-size="16" text-anchor="middle" font-weight="700">
+        <text x="80" y="50">a</text><text x="80" y="92">b</text><text x="80" y="134">c</text>
+        <text x="280" y="50">1</text><text x="280" y="92">2</text><text x="280" y="134">3</text>
+        <text x="80" y="168" font-size="13" fill="var(--muted)">A（定义域）</text>
+        <text x="280" y="168" font-size="13" fill="var(--muted)">B（陪域）</text>
+      </g>
+      <g fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M95,45 L262,45" marker-end="url(#arr2)"/>
+        <path d="M95,87 L262,87" marker-end="url(#arr2)"/>
+        <path d="M95,129 C160,120 200,100 262,92" marker-end="url(#arr2)"/>
+      </g>
+    </svg>
+    <figcaption>每个输入恰好一条出箭头——这是函数；但 2 被 b、c 同时指向（撞车），3 没人指向（漏），所以它既不单也不满。</figcaption>
+  </figure>
+
+  <h3>4.2 单射、满射、双射 <span class="tag src">PPT 122</span></h3>
+  <div class="tbl"><table>
+    <tr><th>类型</th><th>定义</th><th>量词写法</th><th>一句话</th></tr>
+    <tr><td><b>满射</b></td><td>ran(F) = B</td><td>∀y∈B，∃x∈A 使 F(x)=y</td><td>陪域每个元素都有人到达，不漏</td></tr>
+    <tr><td><b>单射</b></td><td>每个 y∈ran F 有惟一 x 使 F(x)=y</td><td>F(x<sub>1</sub>)=F(x<sub>2</sub>) ⇒ x<sub>1</sub>=x<sub>2</sub></td><td>不同输入不撞车</td></tr>
+    <tr><td><b>双射</b></td><td>既满又单</td><td>两者同时成立</td><td>一一对应</td></tr>
+  </table></div>
+  <p><strong>课件的四个实例</strong> <span class="tag src">PPT 123</span>，正好凑齐四种组合：</p>
+  <div class="tbl"><table>
+    <tr><th>函数</th><th>单？</th><th>满？</th><th>为什么</th></tr>
+    <tr><td>f: R→R，f(x)=−x<sup>2</sup>+2x−1</td><td>✗</td><td>✗</td><td>x=1 处取极大值 0，值域 (−∞,0]≠R 不满；f(0)=f(2)=−1 撞车不单</td></tr>
+    <tr><td>f: Z<sup>+</sup>→R，f(x)=ln x</td><td>✓</td><td>✗</td><td>单调上升故单射；ran f={ln1, ln2, …}≠R 不满</td></tr>
+    <tr><td>f: R→Z，f(x)=⌊x⌋（下取整）</td><td>✗</td><td>✓</td><td>每个整数 n=f(n) 故满；f(1.5)=f(1.2)=1 撞车不单</td></tr>
+    <tr><td>f: R→R，f(x)=2x+1</td><td>✓</td><td>✓</td><td>ran f=R 且严格单调，双射</td></tr>
+  </table></div>
+  <div class="callout warn"><p><b>易错：满不满取决于陪域怎么定。</b>同一个公式换陪域结论就变：f(x)=x<sup>2</sup> 作为 R→R 既不单也不满；作为 R→[0,+∞) 是满射不单射；作为 [0,+∞)→[0,+∞) 是双射。判题先看清题目给的定义域和陪域，再谈性质。</p></div>
+  <p class="small muted">证明套路：证单射——设 F(x<sub>1</sub>)=F(x<sub>2</sub>)，推出 x<sub>1</sub>=x<sub>2</sub>；证满射——任取 y∈B，解出 x 使 F(x)=y 并验证 x∈A；证不单——举一对 x<sub>1</sub>≠x<sub>2</sub> 使 F(x<sub>1</sub>)=F(x<sub>2</sub>)；证不满——举一个 y∈B 说明无解。反例比证明短，能举反例先举反例。</p>
+
+  <h3>4.3 函数复合与记号顺序 <span class="tag supp">串联补充</span></h3>
+  <p>函数复合就是关系的复合，但<strong>记号顺序与第三章的右复合正好相反</strong>，这是跨章最容易翻车的地方：</p>
+  <div class="formula">f: A→B，g: B→C，则 g∘f 表示先 f 后 g：(g∘f)(x) = g(f(x))</div>
+  <p>而关系章的右复合 F∘G 表示先 F 后 G。也就是说，函数记号 g∘f（先 f 后 g）等于关系记号 f∘g（先 f 后 g）。做题时先确认题目用的是哪套记号，拿不准就把「先谁后谁」写在草稿上再算。</p>
+  <div class="callout example">
+    <p><b>例题：f(x)=x+1，g(x)=2x。</b></p>
+    <p>(g∘f)(x) = g(x+1) = 2x+2；(f∘g)(x) = f(2x) = 2x+1。复合一般不可交换，和关系复合 F∘G≠G∘F 是同一回事。</p>
+  </div>
+  <p><span class="tag supp">串联补充</span> 只有<strong>双射</strong>才有反函数 f<sup>−1</sup>: B→A（把每条箭头掉头仍满足函数定义）；单射不满射时逆关系 dom 不全，满射不单射时逆关系不单值，都不是函数。</p>
+
+  <h3>本章易错点</h3>
+  <ul>
+    <li>判单/满先看定义域与陪域，公式相同结论可不同。</li>
+    <li>单射的量词方向：F(x<sub>1</sub>)=F(x<sub>2</sub>) ⇒ x<sub>1</sub>=x<sub>2</sub>，别写反。</li>
+    <li>函数复合 g∘f 先 f 后 g，与关系右复合顺序相反。</li>
+    <li>|B<sup>A</sup>| = |B|<sup>|A|</sup>，底数是陪域大小，指数是定义域大小，别写反。</li>
+  </ul>
+
+  <div class="bridge"><p><b>主线收束：</b>回头看，函数的定义本身就是命题逻辑的量词语句（∀y∈B ∃x∈A …），函数是关系的特例，关系是集合的子集，集合用命题描述。四章是一个圈：<b>判真假 → 装对象 → 连对象 → 定输出</b>，最后又回到判真假。</p></div>
+</section>
+
+<section class="panel" id="decision">
+  <h2>考场决策表：看到题型先想方法</h2>
+  <div class="tbl"><table>
+    <tr><th>题型信号</th><th>第一选择</th><th>关键提醒</th></tr>
+    <tr><td>判断一句话是不是命题</td><td>查三条：陈述句？判断惟一？非悖论？</td><td>含未定变量的不是命题</td></tr>
+    <tr><td>求公式真值 / 分类</td><td>真值表；或等值演算化简</td><td>重言式也算可满足式</td></tr>
+    <tr><td>证 A ⇔ B</td><td>等值演算（标每步依据）；变项少可用真值表</td><td>先消 →、↔，再摩根内移</td></tr>
+    <tr><td>求范式</td><td>三步：消联结词 → 否定内移 → 分配</td><td>∧ 对 ∨ 分配得析取范式，反之合取</td></tr>
+    <tr><td>求主范式</td><td>变项 ≤3 用真值表；接近范式用添项法</td><td>成真→极小项，成假→极大项（编码相反）</td></tr>
+    <tr><td>推理证明，结论是 C→B</td><td>CP 规则：C 入前提证 B</td><td>每步标规则名</td></tr>
+    <tr><td>推理证明，结论是否定式</td><td>归谬法：否定结论入前提推矛盾</td><td>或直接证明链</td></tr>
+    <tr><td>集合恒等式</td><td>等式代入法（运算律变形）<span class="tag emph">老师强调</span></td><td>卡住时改命题演算法（任取 x）</td></tr>
+    <tr><td>证 X ⊆ Y</td><td>命题演算法任取 x∈X 推 x∈Y</td><td>或等价条件 X∩Y=X</td></tr>
+    <tr><td>幂集 / 子集个数</td><td>|P(A)| = 2<sup>|A|</sup></td><td>∅ 和 A 本身都算子集</td></tr>
+    <tr><td>关系复合 / 幂</td><td>集合法找中间人；矩阵法逻辑加；图法数步数</td><td>本书先左后右（右复合）</td></tr>
+    <tr><td>判关系性质</td><td>矩阵/图对照判别表逐条查</td><td>反对称允许自环</td></tr>
+    <tr><td>求闭包</td><td>r 补环、s 补回边、t 补可达边</td><td>只加到最小；t 查所有步数</td></tr>
+    <tr><td>判等价 / 偏序</td><td>自反 +（对称/反对称）+ 传递逐条查</td><td>差在中间一条</td></tr>
+    <tr><td>判单射 / 满射</td><td>先看定义域陪域；证用定义，否用反例</td><td>同一公式换陪域结论变</td></tr>
+    <tr><td>函数个数 B<sup>A</sup></td><td>|B|<sup>|A|</sup></td><td>底陪域、指定义域</td></tr>
+  </table></div>
+</section>
+
+<section class="panel" id="cheatsheet">
+  <h2>一页速记</h2>
+  <p class="small muted">考前只看这一页：四章各一张卡，公式和坑都在。</p>
+  <div class="cheat">
+    <div class="card"><h4>一、命题逻辑</h4><ul>
+      <li>命题 = 判断惟一的陈述句；悖论、疑问/祈使/感叹不是</li>
+      <li>优先级 ¬&gt;∧&gt;∨&gt;→&gt;↔</li>
+      <li>p→q 只在真→假时假；A→B ⇔ ¬A∨B</li>
+      <li>重言式 ⊂ 可满足式（不互斥）</li>
+      <li>范式三步：消→↔、否定内移、分配</li>
+      <li>主析取=成真极小项∨；主合取=成假极大项∧（编码相反）</li>
+      <li>推理正确 ⟺ 前提合取→结论是重言式</li>
+      <li>结论 C→B 用 CP；结论否定式用归谬</li>
+    </ul></div>
+    <div class="card"><h4>二、集合</h4><ul>
+      <li>B={x|P(x)}；0∈N</li>
+      <li>∅⊆A；∅≠{∅}；补集相对全集 E</li>
+      <li>|P(A)|=2<sup>|A|</sup></li>
+      <li>A⊕B=(A−B)∪(B−A)；Ã=E−A</li>
+      <li>摩根、分配同逻辑；∪ 对 ⊕ 不分配（划掉）</li>
+      <li>证相等：等式代入（老师圈）或任取 x 命题演算</li>
+      <li>证包含：任取 x∈X 推 x∈Y</li>
+    </ul></div>
+    <div class="card"><h4>三、二元关系</h4><ul>
+      <li>R ⊆ A×B；dom 第一分量，ran 第二分量</li>
+      <li>∅、E<sub>A</sub>=A×A、I<sub>A</sub>={⟨x,x⟩}</li>
+      <li>R<sup>−1</sup> 交换分量；F∘G 先 F 后 G（右复合）</li>
+      <li>R<sup>n</sup>：集合/矩阵（逻辑加 1+1=1）/图数步</li>
+      <li>自反 I<sub>A</sub>⊆R；对称 R=R<sup>−1</sup>；反对称 R∩R<sup>−1</sup>⊆I<sub>A</sub>；传递 R<sup>2</sup>⊆R</li>
+      <li>闭包：r=R∪I<sub>A</sub>，s=R∪R<sup>−1</sup>，t=∪R<sup>n</sup>；矩阵 M+E、M+M<sup>T</sup>、M+M<sup>2</sup>+…</li>
+      <li>等价=自反+对称+传递；偏序=自反+反对称+传递</li>
+    </ul></div>
+    <div class="card"><h4>四、函数</h4><ul>
+      <li>每输入恰好一输出；dom F=A</li>
+      <li>满射 ran F=B；单射 F(x<sub>1</sub>)=F(x<sub>2</sub>)⇒x<sub>1</sub>=x<sub>2</sub>；双射=两者</li>
+      <li>判性质先看定义域/陪域</li>
+      <li>|B<sup>A</sup>|=|B|<sup>|A|</sup></li>
+      <li>g∘f 先 f 后 g（与关系右复合相反）</li>
+      <li>只有双射有反函数</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="panel" id="selftest">
+  <h2>自测清单</h2>
+  <p class="small muted">先自己答，再点开看答案。答错的回到对应小节重看。</p>
+
+  <details><summary>1. 「x + 2 &gt; 5」是命题吗？「本句话是假的」呢？</summary>
+    <div class="ans">都不是。前者 x 未定、真假不惟一；后者是悖论。代入 x=4 后「4+2&gt;5」是真命题。</div></details>
+  <details><summary>2. p=0、q=0 时 p→q 的真值？p=1、q=0 呢？</summary>
+    <div class="ans">前者为真（前件假蕴涵为真），后者为假——这是蕴涵惟一为假的情况。</div></details>
+  <details><summary>3. 重言式是可满足式吗？</summary>
+    <div class="ans">是。按定义存在赋值使真值为 1 即为可满足，重言式所有赋值都为 1，自然满足。</div></details>
+  <details><summary>4. 求 ¬(p→q) 的主析取范式。</summary>
+    <div class="ans">p→q 只在 p=1、q=0 时假，故 ¬(p→q) 只在该赋值真，主析取范式 = m<sub>2</sub> = p∧¬q。</div></details>
+  <details><summary>5. 结论长得像 C→B 的推理证明，首选什么方法？</summary>
+    <div class="ans">附加前提法（CP 规则）：把 C 加入前提，只证 B。</div></details>
+  <details><summary>6. ∅、{∅}、P(∅) 各有几个元素？</summary>
+    <div class="ans">|∅|=0，|{∅}|=1，P(∅)={∅} 故 |P(∅)|=1=2<sup>0</sup>。</div></details>
+  <details><summary>7. A={1,2}，B={2,3}，求 A⊕B 与（E={1,2,3,4} 时）Ã。</summary>
+    <div class="ans">A⊕B={1,3}（去掉公共的 2）；Ã=E−A={3,4}。</div></details>
+  <details><summary>8. A∪(B⊕C) = (A∪B)⊕(A∪C) 成立吗？</summary>
+    <div class="ans">不成立，课件上被划掉。反例 A=B={1}、C=∅：左 {1}，右 ∅。只有 ∩ 对 ⊕ 分配。</div></details>
+  <details><summary>9. R={⟨1,2⟩,⟨2,1⟩,⟨2,3⟩} 是对称的吗？反对称的吗？</summary>
+    <div class="ans">都不。⟨2,3⟩ 无回边故不对称；⟨1,2⟩、⟨2,1⟩ 双向且 1≠2 故不反对称。</div></details>
+  <details><summary>10. A={1,2,3}，R={⟨1,2⟩,⟨2,3⟩} 的传递闭包 t(R)？</summary>
+    <div class="ans">t(R)={⟨1,2⟩,⟨2,3⟩,⟨1,3⟩}，补上两步可达的 ⟨1,3⟩。</div></details>
+  <details><summary>11. 等价关系与偏序关系差在哪一条性质？</summary>
+    <div class="ans">中间一条：等价要对称，偏序要反对称；两者都要自反+传递。</div></details>
+  <details><summary>12. f(x)=x<sup>2</sup> 作为 R→[0,+∞) 是什么射？作为 [0,+∞)→[0,+∞) 呢？</summary>
+    <div class="ans">前者满射不单射（f(1)=f(−1)）；后者双射。陪域/定义域决定结论。</div></details>
+  <details><summary>13. |A|=3，|B|=2，A 到 B 有多少个函数？其中双射几个？</summary>
+    <div class="ans">|B<sup>A</sup>|=2<sup>3</sup>=8 个；双射 0 个（|A|≠|B| 不可能一一对应）。</div></details>
+  <details><summary>14. f(x)=x+1，g(x)=2x，(g∘f)(3)=？</summary>
+    <div class="ans">先 f 后 g：f(3)=4，g(4)=8。</div></details>
+</section>
+
+<section class="panel" id="coverage">
+  <h2>照片覆盖与缺口说明</h2>
+  <p>老师课件共 <b>123 页</b>，照片拍到 <b>31 页</b>：PPT 5、7、12、15、17、20、23、29、37、39、48、52、55、58、59、62、68、78、83、84、89、90、92、97、98、99、101、102、106、122、123。本文中标 <span class="tag src">PPT 页码</span> 的内容都来自这些页；标 <span class="tag supp">串联补充</span> 的是为接通主线补的标准内容。</p>
+  <p><strong>没拍到的页码段</strong>：1–4、6、8–11、13–14、16、18–19、21–22、24–28、30–36、38、40–47、49–51、53–54、56–57、60–61、63–67、69–77、79–82、85–88、91、93–96、100、103–105、107–121。</p>
+  <div class="callout warn">
+    <p><b>没拍到不等于不考。</b>尤其注意三段：</p>
+    <ul>
+      <li><b>107–121</b>（函数定义、复合、逆函数等，照片只拍到 122–123 的特殊函数与实例）——本文 4.1、4.3 已按标准内容补齐，但老师的具体讲法和例题不在照片里。</li>
+      <li><b>40–47、49–51</b>（推理规则与证明方法的大部分）——本文 1.7 补了常用规则，老师可能另有侧重。</li>
+      <li><b>63–67、69–77</b>（集合运算律与证明的展开）及 <b>93–96、103–105</b>（关系幂性质、闭包构造细节）。</li>
+    </ul>
+    <p>另外等价关系/偏序关系（3.6）在照片中没有出现，是按主线补的；若老师这门课的范围不含这两节，可跳过，但它们是性质组装的常见考法，建议至少认得定义。</p>
+  </div>
+  <p class="small muted">本文件为离线单文件：不依赖网络、外部字体或图片，公式与示意图均为内嵌文本/SVG。可用左上角按钮导出为单个 HTML 存到电脑或手机，也可用浏览器打印（打印时自动隐藏目录、自测答案全部展开）。</p>
+</section>
+
+</main>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById('progress');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  var links=document.querySelectorAll('nav.toc a[href^="#"]');
+  var map={};
+  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  var targets=Object.keys(map).map(function(id){return document.getElementById(id);}).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){a.classList.remove('active');});
+          var a=map[e.target.id]; if(a)a.classList.add('active');
+        }
+      });
+    },{rootMargin:'-15% 0px -70% 0px'});
+    targets.forEach(function(t){obs.observe(t);});
+  }
+
+  document.getElementById('expandBtn').addEventListener('click',function(){
+    var ds=document.querySelectorAll('#selftest details');
+    var anyClosed=false;
+    ds.forEach(function(d){if(!d.open)anyClosed=true;});
+    ds.forEach(function(d){d.open=anyClosed;});
+    this.textContent=anyClosed?'收起全部自测答案':'展开全部自测答案';
+  });
+
+  document.getElementById('downloadBtn').addEventListener('click',function(){
+    var html='<!doctype html>\n'+document.documentElement.outerHTML;
+    var blob=new Blob([html],{type:'text/html;charset=utf-8'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    a.href=url;a.download='离散数学总复习.html';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},2000);
+  });
+})();
+</script>
+</body>
+</html>
