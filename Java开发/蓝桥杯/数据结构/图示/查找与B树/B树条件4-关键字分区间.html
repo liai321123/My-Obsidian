@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B树条件4-关键字分区间</title>
+<style>
+html,body{margin:0;padding:0;background:transparent}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+svg{display:block;width:100%;height:auto}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520">
+<rect width="980" height="520" fill="#ffffff"/>
+<text x="42" y="54" font-family="sans-serif" font-size="30" font-weight="700" fill="#17202a">条件 4：关键字有序，并把孩子分区间</text>
+<text x="42" y="94" font-family="sans-serif" font-size="20" fill="#52616f">结点内从小到大排；每个孩子里的关键字，都落在它左右两个关键字之间。</text>
+<line x1="350" y1="190" x2="150" y2="300" stroke="#52616f" stroke-width="3"/><line x1="490" y1="190" x2="490" y2="300" stroke="#52616f" stroke-width="3"/><line x1="630" y1="190" x2="830" y2="300" stroke="#52616f" stroke-width="3"/><rect x="300" y="132" width="380" height="58" rx="12" fill="#fff4e5" stroke="#e8890c" stroke-width="3"/><text x="490.0" y="170" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#17202a">20 | 50</text><rect x="70" y="300" width="160" height="58" rx="12" fill="#eaf6ee" stroke="#2e9e5b" stroke-width="3"/><text x="150.0" y="338" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#17202a">5 | 10</text><text x="150" y="392" font-family="sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#52616f">都 &lt; 20</text><rect x="410" y="300" width="160" height="58" rx="12" fill="#eaf6ee" stroke="#2e9e5b" stroke-width="3"/><text x="490.0" y="338" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#17202a">30 | 40</text><text x="490" y="392" font-family="sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#52616f">在 20 和 50 之间</text><rect x="750" y="300" width="160" height="58" rx="12" fill="#eaf6ee" stroke="#2e9e5b" stroke-width="3"/><text x="830.0" y="338" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#17202a">60 | 70</text><text x="830" y="392" font-family="sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#52616f">都 &gt; 50</text>
+<text x="42" y="470" font-family="sans-serif" font-size="21" fill="#17202a">查找时先在结点内比大小，再决定往哪个孩子走。</text>
+</svg>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B树条件2-根至少两个孩子</title>
+<style>
+html,body{margin:0;padding:0;background:transparent}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+svg{display:block;width:100%;height:auto}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520">
+<rect width="980" height="520" fill="#ffffff"/>
+<text x="42" y="54" font-family="sans-serif" font-size="30" font-weight="700" fill="#17202a">条件 2：根不是叶子时，至少有 2 个孩子</text>
+<text x="42" y="94" font-family="sans-serif" font-size="20" fill="#52616f">根只有一个孩子就没有分叉意义；如果整棵树只有一个结点，那它本身就是叶子。</text>
+<line x1="430" y1="190" x2="250" y2="300" stroke="#52616f" stroke-width="3"/><line x1="550" y1="190" x2="730" y2="300" stroke="#52616f" stroke-width="3"/><rect x="390" y="132" width="200" height="58" rx="12" fill="#fff4e5" stroke="#e8890c" stroke-width="3"/><text x="490.0" y="170" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#17202a">30</text><rect x="150" y="300" width="200" height="58" rx="12" fill="#eaf6ee" stroke="#2e9e5b" stroke-width="3"/><text x="250.0" y="338" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#17202a">10 | 20</text><rect x="630" y="300" width="200" height="58" rx="12" fill="#e9efff" stroke="#3b6fe0" stroke-width="3"/><text x="730.0" y="338" font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#17202a">40 | 50</text><text x="490" y="405" font-family="sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#17202a">根不是叶子时，至少分出左右两边</text>
+<text x="42" y="470" font-family="sans-serif" font-size="21" fill="#17202a">根可以只有一个关键字，但不能只有一个孩子。</text>
+</svg>
+</body>
+</html>

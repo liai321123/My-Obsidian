@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>建堆三操作闭环</title>
+<style>
+html,body{margin:0;padding:0;background:transparent}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+svg{display:block;width:100%;height:auto}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640">
+<rect width="1100" height="640" fill="#ffffff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#52616f"/></marker></defs>
+<text x="42" y="54" font-family="sans-serif" font-size="30" font-weight="700" fill="#17202a">建堆三操作闭环</text>
+<g font-family="sans-serif">
+<rect x="42" y="92" width="310" height="150" rx="14" fill="#e9efff" stroke="#3b6fe0" stroke-width="3"/>
+<text x="66" y="135" font-size="24" font-weight="700" fill="#17202a">操作1：找双亲</text>
+<text x="66" y="178" font-size="21" fill="#52616f">从后往前</text>
+<text x="66" y="212" font-size="21" fill="#17202a">i = 7 → 6 → … → 1</text>
+<rect x="395" y="92" width="310" height="150" rx="14" fill="#fff4e5" stroke="#e8890c" stroke-width="3"/>
+<text x="419" y="135" font-size="24" font-weight="700" fill="#17202a">操作2：父子比较</text>
+<text x="419" y="178" font-size="21" fill="#52616f">较大的孩子上浮</text>
+<text x="419" y="212" font-size="21" fill="#17202a">双亲与大孩子交换</text>
+<rect x="748" y="92" width="310" height="150" rx="14" fill="#eaf6ee" stroke="#2e9e5b" stroke-width="3"/>
+<text x="772" y="135" font-size="24" font-weight="700" fill="#17202a">操作3：继续调整</text>
+<text x="772" y="178" font-size="21" fill="#52616f">下沉值进入子树</text>
+<text x="772" y="212" font-size="21" fill="#17202a">递归再做操作2</text>
+</g>
+<line x1="360" y1="167" x2="385" y2="167" stroke="#52616f" stroke-width="4" marker-end="url(#a)"/>
+<line x1="713" y1="167" x2="738" y2="167" stroke="#52616f" stroke-width="4" marker-end="url(#a)"/>
+<path d="M903 242 C903 310 550 310 550 252" fill="none" stroke="#2e9e5b" stroke-width="4" marker-end="url(#a)"/>
+<text x="42" y="355" font-family="sans-serif" font-size="23" font-weight="700" fill="#17202a">沿你的三操作看 i = 3 这一支</text>
+<g font-family="sans-serif" font-size="21" fill="#17202a">
+<text x="42" y="405">操作1：外层循环选到下标 3，双亲值是 45。</text>
+<text x="42" y="450">操作2：45 与孩子 81、57 比较，较大的 81 上浮，45 沉到下标 6。</text>
+<text x="42" y="495">操作3：45 进入下标 6 的子树，再与孩子 72、30 比较，72 上浮，45 沉到下标 12。</text>
+<text x="42" y="540">这一支结束，外层循环再回到操作1，选下一个双亲 i = 2。</text>
+</g>
+<rect x="42" y="568" width="1016" height="48" rx="10" fill="#eaf6ee" stroke="#2e9e5b" stroke-width="2"/>
+<text x="62" y="600" font-family="sans-serif" font-size="21" font-weight="700" fill="#17202a">整体：外层循环选双亲，内层递归/循环让值下沉，完成闭环。</text>
+</svg>
+</body>
+</html>

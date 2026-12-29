@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关键路径与拓扑排序</title>
+<style>
+html,body{margin:0;padding:0;background:transparent}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+svg{display:block;width:100%;height:auto}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="340" viewBox="0 0 920 340">
+<rect width="920" height="340" fill="#ffffff"/>
+<text x="20" y="36" font-size="20" font-weight="bold" fill="#1c2430">关键路径比总耗时，拓扑排序按依赖排</text>
+<text x="20" y="70" font-size="15" font-weight="bold" fill="#0f766e">关键路径（24-25 A 卷单选第 11 题）</text>
+<text x="20" y="100" font-size="15" fill="#1c2430">A→B→D→G→H：4+6+5+1+2 = 18 天 ← 最长，是关键路径</text>
+<text x="20" y="128" font-size="15" fill="#1c2430">A→B→E→G→H：4+6+3+1+2 = 16 天</text>
+<text x="20" y="156" font-size="15" fill="#5b6572">A→C→F→H：4+2+4+2 = 12 天（只有 4 步，F 第 10 天做完也要等 G 第 16 天完成）</text>
+<text x="20" y="196" font-size="15" font-weight="bold" fill="#0f766e">拓扑排序（图 2）</text>
+<text x="20" y="226" font-size="15" fill="#1c2430">反复取入度为 0 的结点，拿走后删掉它发出的箭头</text>
+<text x="20" y="258" font-size="16" fill="#1c2430">V1 → (V2, V3) → V4 → (V5, V6) → V7</text>
+<text x="20" y="290" font-size="14" fill="#5b6572">括号内可互换：拓扑排序按依赖关系排，结果可不唯一；只要箭头都从前指向后即合法</text>
+</svg>
+</body>
+</html>

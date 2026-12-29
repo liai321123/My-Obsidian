@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>时间复杂度-循环遍历量与操作次数</title>
+<style>
+html,body{margin:0;padding:0;background:transparent}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+svg{display:block;width:100%;height:auto}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620">
+<rect width="1100" height="620" fill="#ffffff"/>
+<text x="42" y="54" font-family="sans-serif" font-size="30" font-weight="700" fill="#17202a">直接插入排序：趟数相同，每趟操作量不同</text>
+<g font-family="sans-serif" font-size="21" fill="#17202a">
+<text x="42" y="125" font-weight="700">有序：每趟约比较 1 次</text>
+<g fill="#2e9e5b"><rect x="42" y="150" width="90" height="42" rx="8"/><rect x="150" y="150" width="90" height="42" rx="8"/><rect x="258" y="150" width="90" height="42" rx="8"/><rect x="366" y="150" width="90" height="42" rx="8"/></g>
+<g fill="#ffffff" font-weight="700"><text x="78" y="179">1</text><text x="186" y="179">1</text><text x="294" y="179">1</text><text x="402" y="179">1</text></g>
+<text x="490" y="179">总计约 n 次 → O(n)</text>
+<text x="42" y="270" font-weight="700">逆序：每趟操作量逐趟增加</text>
+<g fill="#dc2626"><rect x="42" y="300" width="90" height="42" rx="8"/><rect x="150" y="300" width="180" height="42" rx="8"/><rect x="348" y="300" width="270" height="42" rx="8"/><rect x="636" y="300" width="360" height="42" rx="8"/></g>
+<g fill="#ffffff" font-weight="700"><text x="78" y="329">1</text><text x="230" y="329">2</text><text x="475" y="329">3</text><text x="810" y="329">4</text></g>
+<text x="42" y="405">总计 1+2+...+(n-1)=n(n-1)/2 → O(n²)</text>
+<text x="42" y="475">平均情况：随机输入下，每趟平均也要移动约一半已排序元素，仍为 O(n²)。</text>
+</g>
+<rect x="42" y="520" width="1016" height="64" rx="14" fill="#eef4ff" stroke="#2563eb" stroke-width="2"/>
+<text x="66" y="561" font-family="sans-serif" font-size="22" font-weight="700" fill="#17202a">先看循环遍历量，再数循环体内基本操作实际执行次数。</text>
+</svg>
+</body>
+</html>

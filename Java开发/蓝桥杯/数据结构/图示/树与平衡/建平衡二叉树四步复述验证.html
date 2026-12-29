@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>建平衡二叉树四步复述验证</title>
+<style>
+html,body{margin:0;padding:0;background:transparent}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+svg{display:block;width:100%;height:auto}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="55" y="58" font-size="33" font-weight="700" fill="#172033">沿你的四步验证：30、10、20</text>
+<rect x="55" y="95" width="320" height="390" rx="18" fill="#f3f7ff" stroke="#c9d8f5"/>
+<text x="215" y="140" text-anchor="middle" font-size="23" font-weight="700" fill="#2456a6">1 插入30</text>
+<circle cx="190" cy="150" r="32" fill="#ffffff" stroke="#2456a6" stroke-width="3"/><text x="190" y="158" text-anchor="middle" font-size="24" font-weight="750" fill="#172033">30</text>
+<rect x="385" y="95" width="320" height="390" rx="18" fill="#f3f7ff" stroke="#c9d8f5"/>
+<text x="545" y="140" text-anchor="middle" font-size="23" font-weight="700" fill="#2456a6">2 插入10，小在左边</text>
+<line x1="575" y1="150" x2="485" y2="285" stroke="#98a6bb" stroke-width="4"/>
+<circle cx="575" cy="150" r="32" fill="#ffffff" stroke="#2456a6" stroke-width="3"/><text x="575" y="158" text-anchor="middle" font-size="24" font-weight="750" fill="#172033">30</text>
+<circle cx="485" cy="285" r="32" fill="#ffffff" stroke="#2456a6" stroke-width="3"/><text x="485" y="293" text-anchor="middle" font-size="24" font-weight="750" fill="#172033">10</text>
+<rect x="715" y="95" width="320" height="390" rx="18" fill="#f3f7ff" stroke="#c9d8f5"/>
+<text x="875" y="140" text-anchor="middle" font-size="23" font-weight="700" fill="#2456a6">3 插入20，箭头形 LR</text>
+<line x1="905" y1="150" x2="815" y2="285" stroke="#98a6bb" stroke-width="4"/>
+<line x1="815" y1="285" x2="905" y2="420" stroke="#98a6bb" stroke-width="4"/>
+<circle cx="905" cy="150" r="43" fill="none" stroke="#d92d20" stroke-width="4" stroke-dasharray="8 6"/>
+<circle cx="905" cy="150" r="32" fill="#ffffff" stroke="#2456a6" stroke-width="3"/><text x="905" y="158" text-anchor="middle" font-size="24" font-weight="750" fill="#172033">30</text>
+<circle cx="815" cy="285" r="32" fill="#ffffff" stroke="#2456a6" stroke-width="3"/><text x="815" y="293" text-anchor="middle" font-size="24" font-weight="750" fill="#172033">10</text>
+<circle cx="905" cy="420" r="32" fill="#ffffff" stroke="#2456a6" stroke-width="3"/><text x="905" y="428" text-anchor="middle" font-size="24" font-weight="750" fill="#172033">20</text>
+<text x="550" y="532" text-anchor="middle" font-size="21" fill="#526078">30 是最小不平衡子树的根；路径左→右，先对10左旋，再对30右旋，然后继续插入。</text></svg>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LL与RR旋转名称对照</title>
+<style>
+html,body{margin:0;padding:0;background:transparent}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+svg{display:block;width:100%;height:auto}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560">
+<rect width="1100" height="560" fill="#ffffff"/>
+<text x="42" y="54" font-family="sans-serif" font-size="30" font-weight="700" fill="#17202a">LL / RR 名称看问题长在哪边，旋转朝反方向压</text>
+<g font-family="sans-serif" font-size="22">
+<rect x="42" y="100" width="490" height="330" rx="18" fill="#eef4ff" stroke="#2563eb" stroke-width="3"/>
+<text x="72" y="155" font-weight="700">LL 型：左孩子的左子树太长</text>
+<text x="72" y="225">失衡结点 → 左孩子 → 左子树</text>
+<text x="72" y="300" font-size="28" font-weight="700" fill="#2563eb">处理：右旋</text>
+<text x="72" y="365">左孩子上升，失衡结点降到右边</text>
+<rect x="568" y="100" width="490" height="330" rx="18" fill="#eaf6ee" stroke="#2e9e5b" stroke-width="3"/>
+<text x="598" y="155" font-weight="700">RR 型：右孩子的右子树太长</text>
+<text x="598" y="225">失衡结点 → 右孩子 → 右子树</text>
+<text x="598" y="300" font-size="28" font-weight="700" fill="#15803d">处理：左旋</text>
+<text x="598" y="365">右孩子上升，失衡结点降到左边</text>
+</g></svg>
+</body>
+</html>
