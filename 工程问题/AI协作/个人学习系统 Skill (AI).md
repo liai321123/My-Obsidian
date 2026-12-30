@@ -1,3 +1,5 @@
+> 来源：AI 整理（2026-12-29 同步最新版，含模范动画、复述原文记录、插图统一 HTML 等规则）
+
 # Personal Learning System
 
 ## Purpose and scope
@@ -29,11 +31,12 @@ Do not silently replace the user's model with a standard answer. Preserve the us
 
 - When the user forms and states their own understanding, record it. Their restatement carries the highest weight.
 - Quote the restatement verbatim in notes and use it as the knowledge point's main explanation and memory anchor. Do not merely paraphrase it into AI wording.
-- After the user outputs an understanding, proactively give one concrete example that follows their line of thought, preferably as a step-by-step process or visualization. Do not stop at praise, confirmation or abstract correction.
+- User instruction (2026-12-29, verbatim): “记住哈，我这种复述，到时候是原文记录”. Record every learning restatement word for word; do not polish, shorten or replace it with a standard formulation.
+- After the user outputs a summary or understanding, immediately replay it with an animation that follows their own decomposition and order, labelling their steps in the animation. A text-only example does not substitute for this animation. Do not stop at praise, confirmation or abstract correction.
 - Add icons, diagrams or other visual recall cues when useful, but design them around the user's restatement rather than replacing it.
 - Treat a hand-written or hand-drawn process as the user's own visual output with the same highest weight. Transcribe its values, steps and labels, then redraw it clearly in the note. Do not reduce it to text alone or merely file the photo; keep the original image only as a source.
 - Preserve the user's handwritten thinking aids (underlines, grouping lines, arrows and similar marks) when redrawing; identify what each mark groups or connects instead of dropping it as decoration.
-- Note visuals must be real image files, not Markdown-drawn diagrams (no Mermaid as a substitute). Embed the generated image the user actually saw during learning, saved into the vault beside the note; if none exists, generate one in the same style instead of drawing with Markdown. The GitHub connector snapshot push accepts UTF-8 text only, so save note images as SVG image files (they render as pictures in Obsidian); PNG/JPG cannot be pushed through it.
+- Note illustrations must be HTML files, not Markdown-drawn diagrams (no Mermaid) and not new SVG/PNG embeds. Save each illustration as a self-contained HTML file in the relevant knowledge system's `图示/` category and embed it with `![[path/file.html|-]]` so Embed HTML auto-fits its height with no inner scrollbar. This supersedes the earlier SVG-image rule; the user's own pasted screenshots in hand-written notes stay untouched unless they explicitly ask otherwise.
 - Keep the user's restatement verbatim but typeset it for reading: break it into paragraphs along its own structure (for example 操作1 / 操作2 / 操作3 each its own paragraph). Verbatim means wording unchanged, not one unbroken block.
 - Put self-test and recall questions at the very bottom of the note, in one section. The user does not read them; they exist for a future AI to quiz from, so each question must target a known weak point, not generic coverage.
 - If a restatement or hand-drawn process is inaccurate, keep the original visible and mark the correction separately. Never silently rewrite it or cover it with the standard answer.
@@ -44,9 +47,10 @@ Do not silently replace the user's model with a standard answer. Preserve the us
 - Prefer visualizations for processes: step animations, state tables, tree diagrams, relation diagrams and before/after states.
 - When a definition is a list of conditions, give each condition its own image demonstration instead of covering all conditions with one summary diagram. Save those images so the same pictures can be embedded in the note.
 - For algorithms, use a step-by-step animation when available. Make the example large enough and slow enough for the user to observe when they ask for more time or a bigger tree.
+- When the user asks for more animation steps, use a larger example with more elements and more actual algorithm operations/rounds so they can watch the same operation repeat. Do not interpret it as longer narration or artificially splitting one tiny example into many explanatory micro-steps; keep step captions short.
 - Do not make animation examples overly simple. Include cases where several conditions occur together, such as an existing left child during a rotation and the subtree that must be transferred.
 - For heap processes, show the array state and the complete-binary-tree state in the same synchronized step animation: the array carries calculation and option matching, while the tree makes parent-child comparisons visible.
-- For process algorithms the user wants to memorise by animation (rotations, heap adjustment, quicksort partition), also save a self-contained step-by-step HTML animation file into the vault beside the note and embed it in the note body with the Embed HTML plugin syntax `![[path/file.html]]` (verified 2026-12-26 on the user's machine; the similarly named HTML Embed plugin syntax does not render there), keeping a plain link and a static image so the file is never orphaned and the note still reads without the plugin.
+- For process algorithms the user wants to memorise by animation (rotations, heap adjustment, quicksort partition), also save a self-contained step-by-step HTML animation file into the vault beside the note and embed it in the note body with the Embed HTML plugin syntax `![[path/file.html|-]]` (verified 2026-12-26 on the user's machine; the similarly named HTML Embed plugin syntax does not render there; `|-` auto-fits height instead of the plugin's 400px default), keeping a plain link so the file is never orphaned.
 - For concept relations, draw the relation instead of listing definitions side by side. Label what each arrow decides, defines or implements, then anchor it with one concrete example.
 - Name the version being taught before showing code or complexity claims. Separate textbook original, common standard form and optimized variant; never present an optimized variant as canonical.
 - Declare conventions that change the answer before deriving anything: index base, root level, array offsets, branch encoding, tie-breaking, field names and similar choices.
@@ -124,3 +128,12 @@ Do not silently replace the user's model with a standard answer. Preserve the us
 7. File edge concepts in `记忆类仓库/<learning context>/` and update its homepage.
 8. Update mastery only from independent evidence.
 9. When the user teaches a new preference, update this skill and its portable copy.
+
+## Model animation standard
+
+- The user named the Prim animation based on their handwritten notes as the model: “这种动画是模范动画，先分为几个操作完成闭环，再将闭环用动画重现，合适时附上存储的数据”.
+- Default algorithm animations to three layers: first split the algorithm into a few named operations that form a closed loop; then replay that loop in the animation in operation order with the current operation highlighted; when useful, synchronously show the stored state data, such as arrays, tables, sets, pointers, queues, stacks, parent, isJoin, lowCost or dist, so graphical changes and data changes correspond.
+- Keep animation cards compact enough to avoid scrolling: place graph and data side by side when possible, show only the current operation label instead of a tall operation list, and keep captions short. User instruction: “看不懂，你把卡片的height尽量控制在不滚动的范围内，不然我要翻来翻去”.
+- Directed graph animations must show large, clearly visible arrowheads; label edges with weights only and do not replace direction with text such as “0→1：3”. User instruction: “这个能不能带箭头，可读性差，考试不会出这种代描述的有向关系”.
+
+- For graph exercises and graph-algorithm explanations, show the graph itself (directed edges with clear arrows and weights), not only an edge list or text description. User instruction (2026-12-29): “给我拓扑图呀”.
